@@ -62,11 +62,14 @@ const Heading = detailed ? 'h1' : 'h2';
       <div class="bio-links">
         {!detailed && (
           <a class="link profile" href="/sobre/">
-            Conheça minha trajetória <Icon name="arrow" />
+            Minha trajetória <Icon name="arrow" />
           </a>
         )}
+        <a class="link profile" href={detailed ? '#momentos' : '/sobre/#momentos'}>
+          Fotos dos eventos <Icon name={detailed ? 'down' : 'arrow'} />
+        </a>
         <a class="link profile" href={company.linkedin} target="_blank" rel="noopener">
-          Ver meu perfil no LinkedIn <Icon name="arrow" />
+          Meu LinkedIn <Icon name="arrow" />
         </a>
       </div>
     </div>

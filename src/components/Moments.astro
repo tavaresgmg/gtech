@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import GalleryDialog from './GalleryDialog.astro';
+import Icon from './Icon.astro';
+import devfest from '../assets/momentos/devfest-cerrado.webp';
+import expo from '../assets/momentos/expo-favela.webp';
+import devday from '../assets/momentos/devday-exchange.webp';
+import oficina from '../assets/momentos/go-ia-fest.webp';
+import codex from '../assets/momentos/codex-meetup.webp';
+import campus from '../assets/momentos/campus-party.webp';
+import projeto from '../assets/momentos/reciclagem.webp';
+import agro from '../assets/momentos/agro-startup.webp';
+import publico from '../assets/momentos/devfest-publico.webp';
+import equipe from '../assets/momentos/devfest-equipe.webp';
+
+const photos = [
+  {
+    src: devfest, title: 'DevFest Cerrado 2026',
+    alt: 'Guilherme Tavares no palco com o aplicativo do DevFest no telão diante da plateia',
+    caption: 'Apresentei o app que desenvolvi para o evento. Com ele, o público podia encontrar as salas e reservar mentorias pelo celular.',
+    credit: 'WO Fotografia',
+  },
+  {
+    src: expo, title: 'Expo Favela Goiás',
+    alt: 'Guilherme ao microfone no painel da Expo Favela Goiás',
+    caption: 'Participei de uma conversa sobre como as maratonas de programação aproximam pessoas e comunidades.',
+  },
+  {
+    src: devday, title: 'DevDay Exchange',
+    alt: 'Vista da plateia por trás do púlpito do Hub Goiás',
+    caption: 'À frente da turma no DevDay Exchange, encontro da comunidade de desenvolvedores da OpenAI em Goiânia.',
+  },
+  {
+    src: oficina, title: 'GO.IA Fest',
+    alt: 'Guilherme aponta para a tela durante uma oficina de inteligência artificial',
+    caption: 'Mostrei como conectar o ChatGPT e o Codex às ferramentas que a turma já usava no trabalho.',
+  },
+  {
+    src: codex, title: 'Codex Community Meetup',
+    alt: 'Guilherme e os participantes do encontro reunidos na sala da oficina',
+    caption: 'A turma que se reuniu em Goiânia para testar o Codex em projetos de software.',
+  },
+  {
+    src: campus, title: 'Campus Party Brasília',
+    alt: 'Guilherme e um colega com os prêmios do desafio Cidadão Mais Seguro',
+    caption: 'Na premiação do hackathon Cidadão Mais Seguro, na 17ª edição da Campus Party Brasil.',
+  },
+  {
+    src: projeto, title: 'Hackathon no Hub Goiás',
+    alt: 'Guilherme mostra um mapa de pontos de coleta na tela de um aplicativo',
+    caption: 'Mostrei como encontrar pontos de coleta de recicláveis pelo celular.',
+  },
+  {
+    src: agro, title: 'Desafio Agro Startup',
+    alt: 'Equipe reunida no palco com o prêmio do Desafio Agro Startup',
+    caption: 'Com a equipe na premiação do Desafio Agro Startup, na PUC Goiás.',
+    credit: 'Edmar Wellington',
+  },
+  {
+    src: publico, title: 'Público do DevFest',
+    alt: 'Fileiras de pessoas acompanhando a programação do DevFest Cerrado',
+    caption: 'Uma vista da plateia do DevFest Cerrado 2026 em Goiânia.',
+    credit: 'WO Fotografia',
+  },
+  {
+    src: equipe, title: 'Equipe do DevFest',
+    alt: 'Guilherme ao lado da equipe do DevFest em frente ao painel do evento',
+    caption: 'Com a equipe que organizou o DevFest Cerrado 2026.',
+    credit: 'WO Fotografia',
+  },
+];
+const groups = [photos.slice(0, 5), photos.slice(5)];
+---
+
+<section id="momentos" aria-labelledby="moments-title">
+  <div class="wrap block">
+    <div class="eyebrow">Galeria · {photos.length} fotos</div>
+    <h2 id="moments-title">Palestras e encontros.</h2>
+    {groups.map((group, index) => {
+      const Group = index ? 'details' : 'div';
+      return (
+        <Group>
+          {index > 0 && (
+            <summary>
+              <span>Ver mais {group.length} fotos</span>
+              <span>Mostrar menos fotos</span>
+              <Icon name="down" />
+            </summary>
+          )}
+          <div class="mosaic">
+            {group.map(({src, title, alt, caption, credit}, i) => (
+              <a
+                href={src.src}
+                data-slide
+                data-caption={caption}
+                data-credit={credit}
+                aria-label={'Ampliar foto de ' + title}
+                aria-haspopup="dialog"
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  widths={[240, 420, 680, 960, 1360].filter(w => w < src.width)}
+                  sizes={i === 0
+                    ? '(max-width: 760px) 87vw, (max-width: 1560px) 44vw, 680px'
+                    : '(max-width: 760px) 43vw, (max-width: 1560px) 29vw, 450px'}
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                />
+                <span>{title}</span>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+                </svg>
+              </a>
+            ))}
+          </div>
+        </Group>
+      );
+    })}
+    <GalleryDialog id="momentos" photos />
+  </div>
+</section>
+<style>
+  section {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  h2 { margin-bottom: clamp(26px, 3vw, 48px); text-wrap: balance; }
+  .mosaic {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: clamp(10px, 1vw, 18px);
+  }
+  details .mosaic { grid-template-columns: .88fr 1fr 1fr; margin-top: 24px; }
+  a {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: end;
+    aspect-ratio: 1.45;
+    background: #14223a;
+    border-radius: 13px;
+    cursor: zoom-in;
+  }
+  a:first-child { grid-row: span 2; aspect-ratio: auto; }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  a span {
+    width: 100%;
+    font-size: clamp(16px, 1.45vw, 23px);
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    padding: 2.4em 1em 1em;
+    background: linear-gradient(transparent, #020918d9 74%);
+    text-wrap: balance;
+  }
+  a:first-child span { font-size: clamp(23px, 2.2vw, 36px); }
+  a svg {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    background: #061125a6;
+    border-radius: 50%;
+  }
+  a:hover svg, a:focus-visible svg { background: #bc3505; }
+  summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    margin: 24px auto 0;
+    border: 1px solid #faf4eb70;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker, summary span + span, details[open] summary span:first-child { display: none; }
+  details[open] summary span + span { display: inline; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  summary:hover { background: #ffffff1c; }
+  @media (max-width: 760px) {
+    .mosaic, details .mosaic { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    a:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 1.5; }
+    details a:first-child { aspect-ratio: 1.3; background: #101f35; }
+    details a:first-child img { object-fit: contain; }
+    a { aspect-ratio: 1.12; border-radius: 9px; }
+    .mosaic a:nth-child(3) img { object-position: 70% center; }
+    a span { padding: 2em 10px 12px; font-size: clamp(15px,3.6vw,20px); }
+    a:first-child span { padding: 2em 16px 16px; }
+    a svg { width: 26px; height: 26px; top: 7px; right: 7px; padding: 4px; }
+  }
+</style>

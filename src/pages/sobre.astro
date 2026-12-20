@@ -1,5 +1,6 @@
 ---
 import About from '../components/About.astro';
+import Moments from '../components/Moments.astro';
 import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 ---
@@ -76,7 +77,7 @@ import Layout from '../layouts/Layout.astro';
           <article>
             <h3>DevFest Cerrado</h3>
             <p>
-              Na foto, apresento o app que desenvolvi para o DevFest Cerrado 2026. Quando alguém
+              Desenvolvi o aplicativo do DevFest Cerrado 2026. Quando alguém
               faltava a uma mentoria, o sistema liberava a vaga para a fila de espera.
             </p>
             <a class="link" href="/#devfest">
@@ -96,6 +97,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
     </section>
+    <Moments />
     <section class="wrap block invite">
       <div>
         <div class="eyebrow">Na GTech</div>
@@ -191,7 +193,6 @@ import Layout from '../layouts/Layout.astro';
     padding-bottom: 4px;
   }
   .invite {
-    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     gap: 36px;
