@@ -1,0 +1,6 @@
+name = "gtech-www-canonical"
+main = "redirect.js"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "www.gtechgo.com/*", zone_name = "gtechgo.com" }]

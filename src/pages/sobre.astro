@@ -6,19 +6,66 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="Sobre Guilherme Tavares e a GTech | Engenharia de software"
-  description="Conheça Guilherme Tavares, fundador da GTech e líder de engenharia de plataforma na ClaraVista. Projetos, experiência com dados de varejo e comunidade em Goiânia."
+  description="Conheça Guilherme Tavares, fundador da GTech em Goiânia. Da pesquisa na UFG aos aplicativos de mobilidade e à liderança de engenharia de plataforma na ClaraVista."
 >
   <main id="inicio">
     <About detailed />
+    <section class="journey" aria-labelledby="journey-title">
+      <div class="wrap block journey-grid">
+        <div>
+          <div class="eyebrow">Minha trajetória</div>
+          <h2 id="journey-title">Da rádio ao varejo.</h2>
+          <p>
+            Quem depende desse sistema? É uma das primeiras perguntas que faço. Se a transmissão
+            sai do ar, o ouvinte perde o programa. Se uma tarefa some do aplicativo, um técnico pode
+            deixar de visitar um cliente.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt><time>2023</time> Rádio e pesquisa na UFG</dt>
+            <dd>
+              Enquanto estudava Ciência da Computação na Universidade Federal de Goiás, trabalhei
+              no site e na transmissão online da Rádio Universitária. Também participei de uma pesquisa
+              para consultar a origem de alimentos pelo celular, com um QR Code.
+            </dd>
+          </div>
+          <div>
+            <dt><time>2024</time> Dois aplicativos para a mesma viagem</dt>
+            <dd>
+              Fui o primeiro desenvolvedor da FUPII. Reuni uma equipe de sete pessoas e liderei a
+              reconstrução dos aplicativos de passageiros e motoristas e do painel usado pela equipe
+              que acompanhava as viagens.
+            </dd>
+          </div>
+          <div>
+            <dt><time>2025</time> Equipes em campo</dt>
+            <dd>
+              Na Auvo, trabalhei no sistema que distribui e acompanha as tarefas de quem atende
+              clientes na rua. O desafio era corrigir falhas e melhorar as telas sem interromper a
+              rotina das equipes.
+            </dd>
+          </div>
+          <div>
+            <dt><time>2026</time> Dados e aplicativos em operação</dt>
+            <dd>
+              Assumi a liderança de engenharia de plataforma na ClaraVista. Na Erictech, também
+              passei a cuidar de aplicativos de gestão de equipes, da investigação de falhas até a
+              publicação das versões para Android e iPhone.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
     <section class="work">
       <div class="wrap block">
         <div class="eyebrow">Projetos e comunidade</div>
-        <h2>Projetos que aproximam pessoas.</h2>
+        <h2>O que construo com outras pessoas.</h2>
         <div class="stories">
           <article>
             <h3>Viajadoras</h3>
             <p>
-              Criei o Viajadoras para ajudar mulheres a encontrar companhia para viajar ou sair na
+              Ajudei a criar o Viajadoras para que mulheres encontrem companhia para viajar ou sair na
               própria cidade. No app, elas propõem um passeio e combinam os detalhes em grupo.
             </p>
             <a class="link" href="https://viajadoras.com/" target="_blank" rel="noopener">
@@ -28,8 +75,8 @@ import Layout from '../layouts/Layout.astro';
           <article>
             <h3>DevFest Cerrado</h3>
             <p>
-              Na foto, apresento o aplicativo que desenvolvi para o DevFest Cerrado 2026. Ele reuniu a
-              programação, as reservas de mentorias e a leitura de QR Codes durante o evento.
+              Na foto, apresento o app que desenvolvi para o DevFest Cerrado 2026. Quando alguém
+              faltava a uma mentoria, o sistema liberava a vaga para a fila de espera.
             </p>
             <a class="link" href="/#devfest">
               Ver os resultados <Icon name="arrow" />
@@ -39,8 +86,8 @@ import Layout from '../layouts/Layout.astro';
             <h3>Comunidade de IA</h3>
             <p>
               Fui o primeiro embaixador do Codex da OpenAI no Brasil. Em Goiânia, lidero a comunidade AI
-              Tinkerers, onde desenvolvedores e empreendedores apresentam projetos de inteligência
-              artificial.
+              Tinkerers. Nos encontros, mostramos projetos de inteligência artificial funcionando
+              e conversamos sobre o que deu errado pelo caminho.
             </p>
             <a class="link" href="https://hubgoias.org/goia-programacao/" target="_blank" rel="noopener">
               Ver participação no GO.IA Fest <Icon name="arrow" />
@@ -54,8 +101,8 @@ import Layout from '../layouts/Layout.astro';
         <div class="eyebrow">Na GTech</div>
         <h2>O que dá trabalho na sua rotina?</h2>
         <p>
-          Me mostre uma tarefa que toma tempo demais ou uma ideia que você quer testar. A partir daí,
-          podemos decidir juntos se vale ajustar o que já existe ou desenvolver algo novo.
+          Pode começar com uma planilha que dá trabalho para atualizar ou um pedido que se perde
+          entre o WhatsApp e a loja. Vamos entender juntos onde vale a pena mexer primeiro.
         </p>
       </div>
       <a class="button orange" href="/#contato">
@@ -65,8 +112,59 @@ import Layout from '../layouts/Layout.astro';
   </main>
 </Layout>
 <style>
-  .work {
+  .journey {
     background: #f0e8db;
+  }
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: clamp(42px, 7vw, 105px);
+  }
+  .journey h2 {
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+  dl {
+    margin: 0;
+    padding-left: 7px;
+  }
+  dl div {
+    position: relative;
+    padding: 0 0 32px 28px;
+    border-left: 1px solid #06112540;
+  }
+  dl div:last-child {
+    padding-bottom: 0;
+    border-color: transparent;
+  }
+  dl div::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: -7px;
+    width: 13px;
+    height: 13px;
+    background: var(--orange);
+    transform: skew(-15deg);
+  }
+  dt {
+    font-size: clamp(21px, 1.7vw, 28px);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  time {
+    margin-right: 8px;
+    color: #943208;
+    font: 600 15px/1.4 monospace;
+    letter-spacing: 0.04em;
+    vertical-align: 2px;
+  }
+  dd {
+    margin: 10px 0 0;
+    color: var(--muted);
+    max-width: 62ch;
   }
   .stories {
     display: grid;
@@ -93,6 +191,7 @@ import Layout from '../layouts/Layout.astro';
     padding-bottom: 4px;
   }
   .invite {
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     gap: 36px;
@@ -106,6 +205,16 @@ import Layout from '../layouts/Layout.astro';
     flex-shrink: 0;
   }
   @media (max-width: 880px) {
+    .journey-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    dl div {
+      padding-left: 20px;
+    }
+    dd {
+      font-size: 16px;
+    }
     .stories {
       grid-template-columns: 1fr;
       gap: 36px;

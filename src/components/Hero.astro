@@ -13,7 +13,10 @@ import Icon from './Icon.astro';
         <br />
         <em>software.</em>
       </h1>
-      <p>Crio sistemas, sites e apps para todo o Brasil. De um ajuste pontual a um produto completo.</p>
+      <p>
+        Precisa de um site ou quer organizar os pedidos que chegam pelo WhatsApp? Crio sites, apps e
+        sistemas para empresas de todo o Brasil.
+      </p>
       <div class="actions">
         <a href="#contato" class="button orange">
           Pedir orçamento <Icon name="arrow" />
@@ -24,12 +27,19 @@ import Icon from './Icon.astro';
       </div>
     </div>
   </div>
-  <img
-    class="landscape"
-    src="/marca/cerrado.webp"
-    alt="Lobo-guará caminhando pelas chapadas do Cerrado ao pôr do sol"
-    width="1536"
-    height="1024"
-    fetchpriority="high"
-  />
+  <picture>
+    <source
+      type="image/avif"
+      srcset="/marca/cerrado-540.avif 540w, /marca/cerrado-840.avif 840w, /marca/cerrado-1200.avif 1200w, /marca/cerrado-1536.avif 1536w"
+      sizes="(max-width: 760px) 112vw, (max-width: 960px) 67vw, (min-width: 1660px) calc(50vw + 320px), 70vw"
+    />
+    <img
+      class="landscape"
+      src="/marca/cerrado.webp"
+      alt="Lobo-guará caminhando pelas chapadas do Cerrado ao pôr do sol"
+      width="1536"
+      height="1024"
+      fetchpriority="high"
+    />
+  </picture>
 </section>

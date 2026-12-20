@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { company } from '../business';
+---
+
+<Layout
+  title="Privacidade e cookies | GTech"
+  description="Veja como a GTech usa as métricas do site, o que acontece ao pedir um orçamento e como mudar suas preferências."
+>
+  <main id="inicio" class="wrap block">
+    <div class="eyebrow">GTech</div>
+    <h1>Privacidade e cookies</h1>
+    <p>
+      Você pode navegar, ver os projetos e pedir um orçamento mesmo se recusar as métricas. Guardamos
+      sua escolha neste navegador até você alterá-la ou limpar os dados do site.
+    </p>
+    <button class="button dark" data-preferences hidden>
+      Alterar preferências
+    </button>
+    <h2>Quando você pede um orçamento</h2>
+    <p>
+      O formulário prepara uma mensagem e abre o WhatsApp com o texto preenchido. Você decide se quer
+      enviá-la. Se preferir, pode escrever por e-mail. Uso o que você envia para responder e preparar
+      sua proposta. Evite incluir senhas ou dados confidenciais.
+    </p>
+    <h2>Quando você aceita as métricas</h2>
+    <p>
+      Usamos o PostHog para saber quais páginas recebem visitas e criar mapas de calor com posições de
+      cliques e movimentos na página. A gravação de sessões está desligada.
+    </p>
+    <p>
+      O Google Analytics, quando ativo, mede visitas, origens de tráfego e ações como abrir o
+      WhatsApp. Um clique indica interesse. Só sabemos que você enviou uma mensagem quando ela chega.
+    </p>
+    <p>
+      As ferramentas podem usar cookies e armazenamento local para reconhecer o navegador, medir
+      visitas e identificar a campanha de origem. Os dados podem ser processados fora do Brasil. Não
+      enviamos o texto do orçamento a essas ferramentas.
+    </p>
+    <p>
+      Consulte as políticas do <a href="https://posthog.com/privacy">PostHog</a> e do{' '}
+      <a href="https://policies.google.com/privacy?hl=pt-BR">Google</a>. A Cloudflare hospeda o site e
+      processa dados técnicos de conexão, como o IP, para entregar e proteger as páginas.
+    </p>
+    <h2>Suas escolhas</h2>
+    <p>
+      Para interromper a coleta futura, abra as preferências e escolha “Recusar”. Para esclarecer
+      dúvidas ou solicitar acesso, correção ou exclusão de dados, entre em contato com a{' '}
+      {company.name} pelo e-mail <a href={'mailto:' + company.email}>{company.email}</a>.
+    </p>
+  </main>
+</Layout>
+<style>
+  main {
+    max-width: 720px;
+  }
+  h1 {
+    font-size: clamp(38px, 6vw, 72px);
+  }
+  h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin-top: 42px;
+  }
+  p {
+    margin: 20px 0;
+    color: var(--muted);
+  }
+  a {
+    text-decoration: underline;
+  }
+  [hidden] {
+    display: none;
+  }
+</style>

@@ -14,6 +14,8 @@ const { name, description, link, badge, icon } = product.data;
       <img
         loading="lazy"
         src="/marca/app-planos.webp"
+        srcset="/marca/planos-360.webp 360w, /marca/app-planos.webp 792w"
+        sizes="(max-width: 760px) 29vw, (min-width: 1560px) 220px, 14vw"
         width="792"
         height="1721"
         alt="Lista de planos no Viajadoras"
@@ -21,6 +23,8 @@ const { name, description, link, badge, icon } = product.data;
       <img
         loading="lazy"
         src="/marca/app-evento.webp"
+        srcset="/marca/evento-360.webp 360w, /marca/app-evento.webp 792w"
+        sizes="(max-width: 760px) 29vw, (min-width: 1560px) 220px, 14vw"
         width="792"
         height="1721"
         alt="Detalhes de um encontro no aplicativo"
@@ -30,7 +34,7 @@ const { name, description, link, badge, icon } = product.data;
     <div class="showcase pix">
       <div class="demo">
         <div class="demo-head">
-          <img loading="lazy" width="40" height="40" src={icon} alt="" /> PixNoZap{' '}
+          <img loading="lazy" width="40" height="40" src="/marca/pixnozap-96.webp" alt="" /> PixNoZap{' '}
           <small>Simulação</small>
         </div>
         <div class="bubble">

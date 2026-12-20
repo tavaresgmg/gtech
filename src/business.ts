@@ -21,29 +21,41 @@ export const services = [
     slug: 'sistemas-sob-medida',
     name: 'Sistemas sob medida',
     title: 'Desenvolvimento de sistemas sob medida',
-    copy: 'Organize pedidos, estoque e atendimento em um só lugar.',
+    copy: 'Troque planilhas dispersas por um controle de pedidos e estoque.',
     intro:
-      'Quando um pedido passa por vendas, estoque e financeiro, fica difícil acompanhar tudo em planilhas. Um sistema web pode reunir as etapas e mostrar quem precisa agir.',
-    example: 'Do orçamento à entrega',
+      'Vendas promete um prazo e só depois descobre que falta estoque? Desenvolvo sistemas de gestão que mostram a cada equipe o que falta para entregar um pedido.',
+    example: 'Um pedido, da cotação à entrega',
     flow: [
       [
-        'Vendas',
-        'O vendedor monta o orçamento e registra as condições aprovadas. Uma alteração de preço acima do limite vai para o gestor.',
+        'Orçamento',
+        'O vendedor consulta o estoque antes de combinar a entrega. Quando o desconto passa do limite, o gerente recebe uma solicitação de aprovação.',
       ],
       [
-        'Operação',
-        'Com a aprovação, o sistema reserva os itens disponíveis e separa os pedidos que dependem de reposição.',
+        'Separação',
+        'Com o pedido aprovado, o sistema reserva os itens disponíveis. Se faltar uma peça, a equipe de compras vê qual pedido depende dela.',
       ],
       [
-        'Gestão',
-        'O painel mostra o que está parado, quem é responsável e há quanto tempo o pedido espera. Cada alteração fica no histórico.',
+        'Expedição',
+        'Quem despacha registra a saída. Na próxima ligação do cliente, o atendimento consulta o histórico e informa o que já saiu e o que ficou pendente.',
       ],
     ],
-    question: 'Dá para aproveitar as planilhas que usamos?',
-    answer:
-      'Sim. Primeiro mapeamos as colunas, os dados duplicados e as fórmulas importantes. A migração pode começar com um lote de teste para a equipe conferir os totais antes da virada.',
-    prompt: 'Quais setores participam de um pedido e onde ele costuma parar?',
-    proof: 'Ver o caso do DevFest Cerrado',
+    faq: [
+      [
+        'Quando vale trocar o Excel por um sistema?',
+        'Se uma pessoa atualiza a planilha e todos conseguem trabalhar com ela, talvez baste melhorar as fórmulas. Um sistema começa a fazer sentido quando várias pessoas alteram o mesmo pedido, precisam de permissões diferentes ou gastam tempo descobrindo qual versão está certa.',
+      ],
+      [
+        'Já tenho um sistema de gestão. Preciso trocar tudo?',
+        'Podemos manter o sistema atual e criar só a parte que falta, como um portal para representantes ou um painel que reúna várias filiais. Antes da proposta, verifico como o sistema permite consultar e atualizar os dados.',
+      ],
+      [
+        'Como levar os dados das planilhas para o sistema novo?',
+        'Primeiro identificamos as colunas, fórmulas e regras importantes. Depois importamos uma amostra e comparamos saldos, pedidos em aberto e totais. A equipe confere o resultado antes de combinarmos a migração completa.',
+      ],
+    ],
+    prompt: 'Qual tarefa você quer tirar da planilha?',
+    hint: 'Conte quem atualiza os dados e o que costuma dar errado. Para começar, um exemplo fictício já ajuda.',
+    proof: 'Ver o sistema de reservas do DevFest',
     target: '/#devfest',
   },
   {
@@ -51,28 +63,40 @@ export const services = [
     slug: 'desenvolvimento-de-aplicativos',
     name: 'Aplicativos personalizados',
     title: 'Desenvolvimento de aplicativos para Android e iOS',
-    copy: 'Crie um aplicativo para clientes, parceiros ou sua equipe.',
+    copy: 'Leve agendamentos, reservas ou tarefas de campo para o celular.',
     intro:
-      'Seu aplicativo pode ter perfis diferentes, agenda, reservas, pagamentos ou chat. A primeira versão começa pela tarefa que faz alguém voltar a usar o produto.',
-    example: 'Como funciona uma reserva',
+      'Quer criar um aplicativo para seus clientes ou sua equipe? Ajudo a escolher o que entra na primeira versão, do agendamento de aulas ao registro de visitas em campo.',
+    example: 'Como um aluno reserva uma aula',
     flow: [
       [
-        'Escolher',
-        'O cliente encontra o serviço, filtra os horários e escolhe uma vaga. A equipe define as regras de disponibilidade.',
+        'Escolha do horário',
+        'O aluno abre o app, escolhe a unidade e vê as turmas com vagas. A academia define os horários e o limite de pessoas em cada sala.',
       ],
       [
-        'Confirmar',
-        'Antes de concluir, o servidor confere a vaga para evitar duas reservas no mesmo horário. O cliente recebe a confirmação.',
+        'Última vaga',
+        'Se duas pessoas pedirem a última vaga ao mesmo tempo, o sistema confirma uma reserva e oferece à outra pessoa a opção de entrar na fila.',
       ],
       [
-        'Administrar',
-        'A equipe acompanha a agenda, trata cancelamentos e libera horários para a lista de espera em um painel web.',
+        'Cancelamento',
+        'Quando alguém desiste, o próximo da fila recebe um aviso. A recepção acompanha as confirmações pelo painel da academia.',
       ],
     ],
-    question: 'Preciso começar pelas duas lojas?',
-    answer:
-      'Depende do seu público. Podemos validar o fluxo com um protótipo, uma versão web ou um grupo de teste. Se o projeto incluir publicação, combinamos as contas das lojas, os materiais e o acompanhamento da análise.',
-    prompt: 'Quem vai usar o aplicativo e o que essa pessoa precisa conseguir fazer primeiro?',
+    faq: [
+      [
+        'Preciso de um aplicativo ou de um site que funcione no celular?',
+        'Para consultar preços ou pedir um orçamento de vez em quando, abrir um link pode ser suficiente. Se o cliente volta toda semana, precisa receber avisos ou trabalhar sem internet, vale avaliar um aplicativo.',
+      ],
+      [
+        'Quanto custa criar um aplicativo do zero?',
+        'O orçamento depende das tarefas de cada pessoa e dos sistemas que o app precisa consultar. Uma agenda simples é diferente de uma agenda com pagamento, cancelamento e repasse para vários profissionais. Podemos separar o essencial para o lançamento das melhorias seguintes.',
+      ],
+      [
+        'Como funciona a publicação na Google Play e na App Store?',
+        'Se a publicação fizer parte do projeto, definimos quem administra as contas, preparamos as versões de teste e reunimos os textos, imagens e informações solicitadas. Cada loja analisa o aplicativo antes de liberá-lo.',
+      ],
+    ],
+    prompt: 'O que alguém deve conseguir fazer no seu app?',
+    hint: 'Descreva uma situação de uso. Pode ser tão simples quanto reservar uma aula e receber um lembrete.',
     proof: 'Conhecer o aplicativo Viajadoras',
     target: 'https://viajadoras.com/',
   },
@@ -81,28 +105,44 @@ export const services = [
     slug: 'criacao-de-sites',
     name: 'Criação de sites',
     title: 'Criação de sites profissionais e cardápios digitais',
-    copy: 'Mostre seus serviços e receba pedidos pelo WhatsApp.',
+    copy: 'Apresente seus serviços e receba pedidos pelo WhatsApp.',
     intro:
-      'Quem chega pelo celular precisa entender o que você oferece, tirar uma dúvida e dar o próximo passo. Para um restaurante, isso pode começar no cardápio. Para uma empresa de serviços, em um orçamento.',
-    example: 'Do Google ao WhatsApp',
+      'Crio sites para empresas e profissionais autônomos. Pelo celular, o visitante pode conhecer seus serviços, pedir um orçamento ou montar um pedido pelo WhatsApp.',
+    example: 'Do primeiro clique ao orçamento',
     flow: [
       [
-        'Encontrar',
-        'Cada serviço tem um endereço próprio, título e descrição que ajudam o visitante a decidir se a página responde à sua busca.',
+        'Serviço e região',
+        'Quem procura instalação de ar-condicionado encontra uma página com os tipos de aparelho atendidos, as cidades cobertas e o que está incluído na instalação.',
       ],
       [
-        'Escolher',
-        'O cliente consulta os detalhes e escolhe opções. Um cardápio pode calcular adicionais, tamanhos e o valor da entrega.',
+        'Detalhes do pedido',
+        'O visitante escolhe o tipo de aparelho e informa quantos ambientes precisa climatizar. Se ainda não souber a potência ideal, pode pedir orientação.',
       ],
       [
-        'Conversar',
-        'Uma mensagem pronta leva o pedido ou o serviço escolhido até o WhatsApp. O visitante revisa o texto antes de enviar.',
+        'Contato no WhatsApp',
+        'O site organiza as escolhas em uma mensagem. O visitante confere e envia. O instalador recebe os detalhes para avaliar se precisa marcar uma visita.',
       ],
     ],
-    question: 'Posso manter meu domínio e meu e-mail?',
-    answer:
-      'Em geral, sim. Antes da troca, verificamos os endereços que já recebem visitas e os registros usados pelo e-mail. Planejamos os redirecionamentos para preservar os links que você já divulga.',
-    prompt: 'Qual serviço quer divulgar e que ação o visitante deve conseguir concluir?',
+    faq: [
+      [
+        'Já tenho Instagram. Para que serve um site?',
+        'Um site reúne em um endereço seu portfólio, os serviços, as regiões atendidas e as respostas que você costuma repetir pelo WhatsApp. Você pode divulgar o link na bio, em anúncios e em propostas comerciais.',
+      ],
+      [
+        'Quanto custa fazer um site para minha empresa?',
+        'Uma página para divulgar um serviço e captar orçamentos costuma exigir menos trabalho que um catálogo com filtros ou um cardápio com adicionais. Para estimar, verifico quantas páginas são necessárias, quais fotos e textos você já tem e quem vai atualizar o conteúdo.',
+      ],
+      [
+        'O site pode aparecer no Google?',
+        'Organizo as páginas com títulos claros, textos sobre o que você oferece e links entre serviços relacionados. O Google decide quais páginas exibir e em que posição. Depois da publicação, o Search Console ajuda a identificar as buscas que geram visitas.',
+      ],
+      [
+        'Posso manter meu domínio e o e-mail da empresa?',
+        'Em geral, sim. Antes de trocar o site, verifico os endereços que já recebem visitas e os registros do domínio usados pelo e-mail. Se alguma página mudar de endereço, planejamos o redirecionamento.',
+      ],
+    ],
+    prompt: 'O que você gostaria de receber pelo site?',
+    hint: 'Conte o que sua empresa vende e se quer receber pedidos, agendamentos ou solicitações de orçamento.',
     proof: 'Testar os dois cardápios',
     target: '#exemplos',
   },
@@ -111,28 +151,40 @@ export const services = [
     slug: 'automacao-e-integracao-de-sistemas',
     name: 'Automações e integrações',
     title: 'Automação de processos e integração de sistemas',
-    copy: 'Conecte ferramentas e reduza o trabalho manual.',
+    copy: 'Faça os dados circularem entre a loja, o financeiro e o estoque.',
     intro:
-      'Pedidos da loja virtual, contatos do WhatsApp e registros do financeiro podem seguir o mesmo fluxo. O primeiro passo é verificar quais ferramentas permitem a troca de dados.',
-    example: 'Um pedido que entra só uma vez',
+      'Sua equipe copia pedidos da loja virtual para o sistema de gestão? Desenvolvo integrações para registrar vendas, atualizar estoque e sinalizar divergências.',
+    example: 'Uma venda sem digitar o pedido duas vezes',
     flow: [
       [
-        'Receber',
-        'A loja avisa que o pagamento foi aprovado. A integração verifica o número do pedido e identifica se o aviso já chegou antes.',
+        'Pagamento aprovado',
+        'A loja avisa que o pagamento foi confirmado. A integração consulta o número do pedido para evitar que o mesmo aviso gere duas vendas.',
       ],
       [
-        'Registrar',
-        'Os dados seguem para o sistema de gestão. Se ele estiver indisponível, o pedido aguarda uma nova tentativa.',
+        'Estoque atualizado',
+        'O sistema de gestão registra a venda e atualiza o estoque. Se ele estiver fora do ar, a integração guarda o pedido para tentar de novo.',
       ],
       [
-        'Conferir',
-        'A equipe vê os pedidos concluídos e os que precisam de revisão. Assim consegue corrigir uma divergência sem refazer o lote inteiro.',
+        'Pendências visíveis',
+        'Se o código de um produto estiver errado, o responsável recebe um aviso. Ele pode corrigir o cadastro e reenviar só aquele pedido.',
       ],
     ],
-    question: 'E se uma ferramenta não tiver integração pronta?',
-    answer:
-      'Verifico se há uma API oficial, importação de arquivos ou exportação agendada. Se ainda for necessária uma etapa manual, ela fica explícita na proposta.',
-    prompt: 'Quais ferramentas você usa e que informação passa manualmente de uma para a outra?',
+    faq: [
+      [
+        'Como saber se dois sistemas podem ser integrados?',
+        'Começo pelos nomes das ferramentas, pelo plano contratado e pela informação que precisa passar de uma para a outra. Verifico se existe uma conexão pronta ou uma API, que é o canal oferecido pelo fornecedor para a troca de dados.',
+      ],
+      [
+        'Dá para automatizar uma rotina que usa planilhas?',
+        'Sim, se for possível ler e atualizar os dados com segurança. Por exemplo, um processo diário pode comparar o arquivo de recebimentos do banco com as vendas e separar os valores que precisam de conferência.',
+      ],
+      [
+        'E se uma das ferramentas não tiver API?',
+        'Verifico se ela permite importar e exportar arquivos, como uma planilha de pedidos. Em alguns casos, uma atualização diária atende à necessidade. Se a equipe precisar de estoque em tempo real, avaliamos outro caminho antes de fechar a proposta.',
+      ],
+    ],
+    prompt: 'Onde sua equipe digita a mesma informação duas vezes?',
+    hint: 'Diga quais ferramentas vocês usam, que dado precisa passar de uma para a outra e com que frequência.',
     proof: 'Ver a simulação do PixNoZap',
     target: '/#pixnozap',
   },
@@ -143,26 +195,38 @@ export const services = [
     title: 'Manutenção de software e melhorias em sistemas existentes',
     copy: 'Corrija uma falha ou adicione uma função ao sistema atual.',
     intro:
-      'Se o sistema já funciona e falta uma integração, um relatório ou a correção de uma falha, podemos definir uma entrega só para essa necessidade.',
-    example: 'Quando um relatório não fecha',
+      'Seu sistema parou de emitir um relatório ou precisa de uma função nova? Avalio o código existente e proponho uma entrega pontual com critérios de teste.',
+    example: 'O relatório de vendas não bate com o caixa',
     flow: [
       [
-        'Reproduzir',
-        'Com um exemplo sem dados sensíveis, comparamos o total esperado com o que aparece no sistema e identificamos quando a diferença surge.',
+        'Localizar a diferença',
+        'Com uma venda de exemplo, comparo os valores do pedido, do pagamento e do relatório. A diferença aparece quando há um estorno no dia seguinte.',
       ],
       [
-        'Corrigir',
-        'Isolamos a causa, ajustamos a regra e testamos outros cenários, como estornos, descontos e viradas de mês.',
+        'Ajustar a regra',
+        'A equipe confirma em qual data o estorno deve aparecer. Ajusto o cálculo e testo vendas com desconto, devoluções parciais e viradas de mês.',
       ],
       [
-        'Validar',
-        'Você confere a versão de teste com a equipe. Combinamos a publicação e a conferência dos primeiros resultados.',
+        'Conferir o fechamento',
+        'O financeiro valida um período já encerrado na versão de teste. Combinamos a publicação e conferimos o primeiro fechamento após a mudança.',
       ],
     ],
-    question: 'Você trabalha com código feito por outra empresa?',
-    answer:
-      'Sim, depois de avaliar a tecnologia, as permissões e a documentação disponível. Se o diagnóstico precisar de uma etapa própria, combinamos o trabalho e o custo antes de começar.',
-    prompt: 'O que acontece hoje, qual era o resultado esperado e desde quando o problema aparece?',
+    faq: [
+      [
+        'Você consegue dar manutenção em um sistema feito por outra empresa?',
+        'Posso avaliar o projeto se você tiver autorização para fazer alterações. Verifico a tecnologia, a documentação e o acesso ao código. Se o sistema pertencer a um fornecedor que restringe mudanças, podemos investigar as configurações e integrações disponíveis.',
+      ],
+      [
+        'Posso contratar uma correção sem mensalidade?',
+        'Sim. Podemos combinar uma entrega específica e definir como conferir se ela resolveu o problema. Se for preciso investigar a causa antes de estimar a correção, combinamos o custo dessa análise primeiro.',
+      ],
+      [
+        'Preciso parar o sistema para fazer a atualização?',
+        'Depende da mudança. Avalio se é possível testar em uma cópia e publicar sem interromper o uso. Se for necessária uma pausa, combinamos o horário, o plano de retorno à versão anterior e quem vai validar o resultado.',
+      ],
+    ],
+    prompt: 'O que deveria acontecer e o que acontece hoje?',
+    hint: 'Descreva o passo em que o problema aparece. Evite enviar senhas, documentos ou dados de clientes.',
     proof: 'Ver as etapas de entrega e suporte',
     target: '/#processo',
   },

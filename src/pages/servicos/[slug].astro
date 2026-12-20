@@ -53,29 +53,34 @@ const link =
         <Menus />
       </div>
     )}
-    <section class="wrap block split">
+    <section class="wrap block split faq" aria-labelledby="faq-title">
       <div>
         <div class="eyebrow">Antes de contratar</div>
-        <h2>{item.question}</h2>
+        <h2 id="faq-title">Dúvidas frequentes</h2>
+        <a class="link process" href="/#processo">
+          Da proposta ao suporte <Icon name="arrow" />
+        </a>
       </div>
       <div>
-        <p>{item.answer}</p>
-        <p>
-          Na proposta, detalho a entrega, o que está incluído no suporte e como ficam as melhorias
-          futuras.
-        </p>
+        {item.faq.map(([question, answer], index) => (
+          <details open={index === 0}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
     <section id="contato">
       <div class="wrap block">
         <div class="eyebrow">Converse com Guilherme Tavares</div>
         <h2>{item.prompt}</h2>
+        <p>{item.hint}</p>
         <a class="button orange" href={link}>
           <Icon name="chat" /> WhatsApp {phoneLabel}
         </a>
       </div>
     </section>
-    <aside class="wrap">
+    <aside class="wrap" aria-label="Outros serviços da GTech">
       <b>Outros serviços</b>
       {services
         .filter((s) => s.id !== item.id)
@@ -114,8 +119,16 @@ const link =
     font-size: clamp(32px, 3.4vw, 55px);
     max-width: 30ch;
   }
-  .split p + p {
-    margin-top: 18px;
+  .process {
+    margin-top: 24px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid;
+  }
+  .faq {
+    border-top: none;
+  }
+  #contato p {
+    max-width: 58ch;
   }
   #contato .button {
     margin-top: 32px;
@@ -126,9 +139,21 @@ const link =
   }
   aside a {
     text-decoration: underline;
+    text-decoration-color: var(--orange);
     text-underline-offset: 4px;
   }
+  aside a:hover {
+    color: #bc3505;
+  }
   @media (max-width: 760px) {
+    aside {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+    aside a {
+      padding-block: 5px;
+    }
     .top {
       padding-right: 0;
       background: none;
@@ -140,7 +165,7 @@ const link =
       font-size: clamp(30px, 9.5vw, 52px);
     }
     .actions {
-      align-items: start;
+      align-items: flex-start;
       flex-direction: column;
     }
   }

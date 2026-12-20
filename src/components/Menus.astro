@@ -46,6 +46,8 @@ const menus = [
           height="1024"
           loading="lazy"
           src={'/exemplos/' + m.id + '.webp'}
+          srcset={'/marca/' + m.id + '-720.webp 720w, /exemplos/' + m.id + '.webp 1536w'}
+          sizes="(max-width: 760px) 88vw, (min-width: 1560px) 660px, 42vw"
           alt={m.dish}
         />
         <div class="choices">

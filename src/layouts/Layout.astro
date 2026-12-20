@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { company } from '../business';
@@ -10,8 +11,8 @@ interface Props {
   contactUrl?: string;
 }
 const {
-  title = 'GTech | Sistemas sob medida, aplicativos e sites em Goiânia',
-  description = 'Desenvolvimento de software em Goiânia com atendimento remoto em todo o Brasil. Sistemas personalizados, sites, aplicativos e automações com Guilherme Tavares.',
+  title = 'GTech | Criação de sites, aplicativos e sistemas sob medida',
+  description = 'Precisa de um site, um app ou um sistema para organizar pedidos? Fale direto com Guilherme Tavares, engenheiro de software em Goiânia. Atendo todo o Brasil.',
   service,
   contactUrl,
 } = Astro.props;
@@ -26,10 +27,12 @@ const person = {
   name: 'Guilherme Tavares',
   jobTitle: 'Engenheiro de software',
   url: company.url + 'sobre/',
-  sameAs: company.linkedin,
+  sameAs: [company.linkedin, 'https://github.com/tavaresgmg'],
 };
-const schema =
-  Astro.url.pathname === '/sobre/'
+const privacy = Astro.url.pathname === '/privacidade/';
+const schema = privacy
+  ? { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url }
+  : Astro.url.pathname === '/sobre/'
     ? {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
@@ -81,12 +84,15 @@ const schema =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    {privacy && <meta name="robots" content="noindex,follow" />}
+    <meta name="google-site-verification" content="fhIZWvise1LJkHgc2OPE_UoHNwXbzkFFkPogi1SgNKg" />
+    <meta property="og:site_name" content="GTech" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#faf4eb" />
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -106,5 +112,6 @@ const schema =
     <Header contactUrl={contactUrl} />
     <slot />
     <Footer />
+    <Analytics />
   </body>
 </html>

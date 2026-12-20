@@ -1,0 +1,79 @@
+<aside id="metrics" aria-label="Preferências de cookies" hidden>
+  <p>
+    Podemos usar cookies para medir visitas e ver onde as pessoas clicam?{' '}
+    <a href="/privacidade/">Saiba mais</a>
+  </p>
+  <div>
+    <button type="button" data-choice="no">
+      Recusar
+    </button>
+    <button type="button" data-choice="yes">
+      Aceitar
+    </button>
+  </div>
+</aside>
+
+<script>
+  import '../metrics';
+</script>
+<style>
+  aside {
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    inset-inline: 14px;
+    margin: auto;
+    z-index: 5;
+    width: fit-content;
+    max-width: calc(100% - 28px);
+    padding: 14px 18px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid #06112540;
+    box-shadow: 0 5px 22px #06112521;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  aside:not([hidden]),
+  div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  div {
+    gap: 8px;
+  }
+  p {
+    max-width: 51ch;
+  }
+  a {
+    text-decoration: underline;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  button {
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    background: none;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (max-width: 680px) {
+    aside:not([hidden]) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    aside {
+      font-size: 14px;
+      padding: 12px 14px;
+    }
+    button {
+      flex: 1;
+    }
+  }
+</style>

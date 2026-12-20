@@ -10,7 +10,9 @@ import Icon from './Icon.astro';
       <span>
         <strong>{company.name}</strong>
         <br />
-        CNPJ {company.cnpj}<br />Desde abril de 2022
+        CNPJ {company.cnpj}
+        <br />
+        Desde abril de 2022
       </span>
     </div>
     <address>
@@ -20,6 +22,10 @@ import Icon from './Icon.astro';
     </address>
     <div class="links">
       <a href="/sobre/">Sobre a GTech</a>
+      <a href="/privacidade/">Privacidade</a>
+      <button type="button" data-preferences hidden>
+        Preferências de cookies
+      </button>
       <a href="#top">
         Voltar ao topo <Icon name="up" />
       </a>
@@ -56,6 +62,15 @@ import Icon from './Icon.astro';
   .links {
     display: grid;
     gap: 6px;
+  }
+  button {
+    padding: 0;
+    background: none;
+    text-align: left;
+  }
+  .links {
+    flex-wrap: wrap;
+    column-gap: 20px;
   }
   .links :global(svg) {
     width: 15px;
