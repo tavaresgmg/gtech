@@ -48,20 +48,24 @@ function start() {
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     });
-    gtag('js', new Date());
-    gtag('set', { page_location: page, page_referrer: referrer });
-    gtag('config', googleId, {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
+    const context = {
       page_location: page,
       page_referrer: referrer,
       ...(campaign.source && { campaign_source: campaign.source }),
       ...(campaign.medium && { campaign_medium: campaign.medium }),
       ...(campaign.campaign && { campaign_name: campaign.campaign }),
       ...props,
+    };
+    // A tag pode disparar uma visita automática assim que processa o comando js.
+    gtag('set', { send_page_view: false, ...context });
+    gtag('js', new Date());
+    gtag('config', googleId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      send_page_view: false,
+      ...context,
     });
-    gtag('event', 'page_view', { page_location: page, page_referrer: referrer, ...props });
+    gtag('event', 'page_view', context);
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleId;
