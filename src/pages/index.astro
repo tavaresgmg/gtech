@@ -2,7 +2,7 @@
 import About from '../components/About.astro';
 import EventCase from '../components/EventCase.astro';
 import Menus from '../components/Menus.astro';
-import { services, serviceUrl, company, phoneLabel, whatsapp } from '../business';
+import { services, serviceUrl, company, phoneLabel, whatsapp, greeting } from '../business';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -13,7 +13,6 @@ const products = (await getCollection('products', ({ data }) => data.featured)).
   (a, b) => a.data.order - b.data.order,
 );
 const { email } = company;
-const greeting = 'Oi, Guilherme! Vi o site da GTech e queria conversar sobre um projeto.';
 const stages = [
   [
     'Conversa inicial',
@@ -39,34 +38,6 @@ const stages = [
 ---
 
 <Layout>
-  <a class="skip" href="#inicio">
-    Pular para o conteúdo
-  </a>
-  <header>
-    <div class="wrap head">
-      <a href="/" aria-label="GTech, página inicial">
-        <img class="logo" alt="GTech" src="/marca/gtech.svg" width="1536" height="540" />
-      </a>
-      <nav aria-label="Principal" id="menu">
-        <a href="#servicos">Serviços</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#processo">Como funciona</a>
-        <a href="#sobre">Sobre</a>
-      </nav>
-      <a
-        class="button dark"
-        aria-label="Falar no WhatsApp"
-        href={whatsapp + '?text=' + encodeURIComponent(greeting)}
-        target="_blank"
-        rel="noopener"
-      >
-        <Icon name="chat" /> <span>Falar no WhatsApp</span>
-      </a>
-      <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu de navegação">
-        <Icon name="menu" />
-      </button>
-    </div>
-  </header>
   <main id="inicio">
     <Hero />
     <section class="services" id="servicos" aria-label="Serviços">
@@ -188,33 +159,8 @@ const stages = [
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <img src="/marca/guara.svg" loading="lazy" alt="" width="46" height="46" />
-      <span>© {new Date().getFullYear()} GT Tecnologia e Serviços LTDA</span>
-      <a class="link" href="#top">
-        Voltar ao topo <Icon name="up" />
-      </a>
-    </div>
-  </footer>
 </Layout>
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
-  const menu = document.querySelector('nav')!;
-  const open = (on: boolean) => {
-    toggle.setAttribute('aria-expanded', String(on));
-    menu.classList.toggle('active', on);
-  };
-  toggle.addEventListener('click', () => open(!menu.classList.contains('active')));
-  document.addEventListener('click', (e) => {
-    if (!toggle.contains(e.target as Node)) open(false);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('active')) {
-      open(false);
-      toggle.focus();
-    }
-  });
   const form = document.querySelector('form')!;
   const topic = document.querySelector<HTMLSelectElement>('#topic')!;
   const serviceKey = new URLSearchParams(location.search).get('servico');

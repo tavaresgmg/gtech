@@ -1,0 +1,118 @@
+---
+import About from '../components/About.astro';
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Sobre Guilherme Tavares e a GTech | Engenharia de software"
+  description="Conheça Guilherme Tavares, fundador da GTech e líder de engenharia de plataforma na ClaraVista. Projetos, experiência com dados de varejo e comunidade em Goiânia."
+>
+  <main id="inicio">
+    <About detailed />
+    <section class="work">
+      <div class="wrap block">
+        <div class="eyebrow">Projetos e comunidade</div>
+        <h2>Projetos que aproximam pessoas.</h2>
+        <div class="stories">
+          <article>
+            <h3>Viajadoras</h3>
+            <p>
+              Criei o Viajadoras para ajudar mulheres a encontrar companhia para viajar ou sair na
+              própria cidade. No app, elas propõem um passeio e combinam os detalhes em grupo.
+            </p>
+            <a class="link" href="https://viajadoras.com/" target="_blank" rel="noopener">
+              Conhecer o aplicativo <Icon name="arrow" />
+            </a>
+          </article>
+          <article>
+            <h3>DevFest Cerrado</h3>
+            <p>
+              Na foto, apresento o aplicativo que desenvolvi para o DevFest Cerrado 2026. Ele reuniu a
+              programação, as reservas de mentorias e a leitura de QR Codes durante o evento.
+            </p>
+            <a class="link" href="/#devfest">
+              Ver os resultados <Icon name="arrow" />
+            </a>
+          </article>
+          <article>
+            <h3>Comunidade de IA</h3>
+            <p>
+              Fui o primeiro embaixador do Codex da OpenAI no Brasil. Em Goiânia, lidero a comunidade AI
+              Tinkerers, onde desenvolvedores e empreendedores apresentam projetos de inteligência
+              artificial.
+            </p>
+            <a class="link" href="https://hubgoias.org/goia-programacao/" target="_blank" rel="noopener">
+              Ver participação no GO.IA Fest <Icon name="arrow" />
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block invite">
+      <div>
+        <div class="eyebrow">Na GTech</div>
+        <h2>O que dá trabalho na sua rotina?</h2>
+        <p>
+          Me mostre uma tarefa que toma tempo demais ou uma ideia que você quer testar. A partir daí,
+          podemos decidir juntos se vale ajustar o que já existe ou desenvolver algo novo.
+        </p>
+      </div>
+      <a class="button orange" href="/#contato">
+        Falar sobre meu projeto <Icon name="arrow" />
+      </a>
+    </section>
+  </main>
+</Layout>
+<style>
+  .work {
+    background: #f0e8db;
+  }
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw;
+    margin-top: 46px;
+  }
+  article {
+    border-top: 1px solid #06112540;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  h3 {
+    font-size: clamp(25px, 2vw, 32px);
+    margin: 28px 0 18px;
+  }
+  article p {
+    margin-bottom: 24px;
+  }
+  article a {
+    margin-top: auto;
+    border-bottom: 1px solid;
+    padding-bottom: 4px;
+  }
+  .invite {
+    display: flex;
+    justify-content: space-between;
+    gap: 36px;
+    align-items: center;
+  }
+  .invite h2 {
+    max-width: 19ch;
+    margin-bottom: 22px;
+  }
+  .button {
+    flex-shrink: 0;
+  }
+  @media (max-width: 880px) {
+    .stories {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .invite {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

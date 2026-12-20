@@ -3,7 +3,11 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/guilherme-tavares-devfest.webp';
 import { company } from '../business';
 import Icon from './Icon.astro';
-import Credentials from './Credentials.astro';
+interface Props {
+  detailed?: boolean;
+}
+const { detailed = false } = Astro.props;
+const Heading = detailed ? 'h1' : 'h2';
 ---
 
 <section id="sobre" class="wrap block" aria-labelledby="about-name">
@@ -17,31 +21,50 @@ import Credentials from './Credentials.astro';
         width={900}
         quality={88}
         format="webp"
-        loading="lazy"
+        loading={detailed ? 'eager' : 'lazy'}
+        fetchpriority={detailed ? 'high' : 'auto'}
       />
     </div>
     <div class="story">
       <div class="eyebrow">Sobre mim</div>
-      <h2 id="about-name">Guilherme Tavares</h2>
+      <Heading id="about-name">Guilherme Tavares</Heading>
       <p>
         Sou engenheiro de software e fundador da GTech. Aqui, você fala direto comigo, da primeira
         conversa ao suporte depois da entrega.
       </p>
-      <p>
-        Criei o Viajadoras para ajudar mulheres a encontrar companhia para sair e viajar.
-        Na foto, apresento o aplicativo que desenvolvi para o DevFest Cerrado 2026.
-      </p>
-      <p>
-        Fui o primeiro embaixador do Codex da OpenAI no Brasil. Em Goiânia, lidero a comunidade
-        AI Tinkerers, onde desenvolvedores e empreendedores mostram como usam inteligência artificial
-        em seus projetos.
-      </p>
-      <a class="link profile" href={company.linkedin} target="_blank" rel="noopener">
-        Ver meu perfil no LinkedIn <Icon name="arrow" />
-      </a>
+      {detailed ? (
+        <>
+          <p>
+            Lidero a engenharia de plataforma na{' '}
+            <a class="employer" href="https://claravista.com.br/" target="_blank" rel="noopener">
+              ClaraVista
+            </a>
+            e ajudo a desenvolver o sistema que organiza milhões de perfis de clientes do varejo.
+          </p>
+          <p>
+            Um dos desafios é reunir as compras de uma mesma pessoa no site e na loja física em um
+            único histórico. Assim, o varejista pode entender o que ela já comprou e sugerir produtos
+            que complementem essas compras.
+          </p>
+        </>
+      ) : (
+        <p>
+          Também lidero a engenharia de plataforma na ClaraVista, criei o Viajadoras e fui o primeiro
+          embaixador do Codex da OpenAI no Brasil.
+        </p>
+      )}
+      <div class="bio-links">
+        {!detailed && (
+          <a class="link profile" href="/sobre/">
+            Conheça minha trajetória <Icon name="arrow" />
+          </a>
+        )}
+        <a class="link profile" href={company.linkedin} target="_blank" rel="noopener">
+          Ver meu perfil no LinkedIn <Icon name="arrow" />
+        </a>
+      </div>
     </div>
   </div>
-  <Credentials />
 </section>
 
 <style>
@@ -68,7 +91,20 @@ import Credentials from './Credentials.astro';
     height: auto;
     transform: translate(-50%, -11.3%);
   }
-  .story h2 {
+  .bio-links {
+    display: flex;
+    gap: 0 26px;
+    flex-wrap: wrap;
+  }
+  .employer {
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--orange);
+  }
+  .story :is(h1, h2) {
+    font-size: clamp(41px, 4.15vw, 68px);
+    letter-spacing: -0.04em;
     margin: 16px 0 24px;
   }
   @media (max-width: 760px) {
@@ -81,7 +117,7 @@ import Credentials from './Credentials.astro';
       width: min(55vw, 226px);
       box-shadow: 5px 6px 0 var(--orange);
     }
-    .story h2 {
+    .story :is(h1, h2) {
       font-size: clamp(30px, 9.2vw, 42px);
       margin: 14px 0 20px;
     }

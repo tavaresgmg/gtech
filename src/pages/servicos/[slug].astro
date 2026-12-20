@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { services, serviceUrl, whatsapp, phoneLabel, company } from '../../business';
+import { services, serviceUrl, whatsapp, phoneLabel } from '../../business';
 import Icon from '../../components/Icon.astro';
 import Menus from '../../components/Menus.astro';
 export function getStaticPaths() {
@@ -18,19 +18,8 @@ const link =
   );
 ---
 
-<Layout title={item.title + ' | GTech'} description={item.intro} service={item.title}>
-  <header>
-    <div class="wrap head">
-      <a href="/" aria-label="GTech, início">
-        <img src="/marca/gtech.svg" width="1536" height="540" class="logo" alt="GTech" />
-      </a>
-      <a href={link} class="button dark" aria-label="Falar no WhatsApp">
-        <Icon name="chat" />
-        <span>Falar no WhatsApp</span>
-      </a>
-    </div>
-  </header>
-  <main>
+<Layout title={item.title + ' | GTech'} description={item.intro} service={item.title} contactUrl={link}>
+  <main id="inicio">
     <section class="wrap block top">
       <div class="eyebrow">Goiânia · Atendimento em todo o Brasil</div>
       <h1>{item.title}</h1>
@@ -95,16 +84,6 @@ const link =
         ))}
     </aside>
   </main>
-  <footer>
-    <div class="wrap">
-      <span>
-        {company.name} · CNPJ {company.cnpj}
-      </span>
-      <a class="link" href="/">
-        Voltar à GTech
-      </a>
-    </div>
-  </footer>
 </Layout>
 <style>
   h1 {

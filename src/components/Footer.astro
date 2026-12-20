@@ -1,0 +1,85 @@
+---
+import { company } from '../business';
+import Icon from './Icon.astro';
+---
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="brand">
+      <img src="/marca/guara.svg" loading="lazy" alt="" width="48" height="48" />
+      <span>
+        <strong>{company.name}</strong>
+        <br />
+        CNPJ {company.cnpj}<br />Desde abril de 2022
+      </span>
+    </div>
+    <address>
+      {company.street}
+      <br />
+      {company.city} · {company.state} · CEP {company.zip}
+    </address>
+    <div class="links">
+      <a href="/sobre/">Sobre a GTech</a>
+      <a href="#top">
+        Voltar ao topo <Icon name="up" />
+      </a>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer-grid {
+    border-top: 1px solid #fff3;
+    padding-block: 38px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(32px, 5vw, 88px);
+    font-size: 14px;
+    line-height: 1.65;
+    color: #cdd3da;
+  }
+  .brand,
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand strong,
+  .links {
+    color: var(--paper);
+    font-weight: 600;
+  }
+  address {
+    font-style: normal;
+    max-width: 54ch;
+  }
+  .links {
+    display: grid;
+    gap: 6px;
+  }
+  .links :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+  @media (max-width: 920px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .links {
+      grid-column: 1/-1;
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+  @media (max-width: 650px) {
+    .footer-grid {
+      grid-template-columns: 100%;
+      padding-block: 28px;
+    }
+    .links {
+      padding-top: 18px;
+      border-top: 1px solid #fff3;
+    }
+  }
+</style>

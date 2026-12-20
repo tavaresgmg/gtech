@@ -1,7 +1,7 @@
 import { company, services, serviceUrl } from '../business';
 
 export function GET() {
-  const paths = ['/', ...services.map((service) => serviceUrl(service.slug))];
+  const paths = ['/', '/sobre/', ...services.map((service) => serviceUrl(service.slug))];
   const entries = paths
     .map((path) => '<url><loc>' + new URL(path, company.url).href + '</loc></url>')
     .join('');

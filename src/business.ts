@@ -7,11 +7,11 @@ export const company = {
   state: 'GO',
   zip: '74150-030',
   linkedin: 'https://www.linkedin.com/in/tavaresgmg/',
-  registry: 'https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp',
   phone: '5562984610130',
   email: 'tavaresgmg@gmail.com',
   url: 'https://gtechgo.com/',
 };
+export const greeting = 'Oi, Guilherme! Vi o site da GTech e queria conversar sobre um projeto.';
 export const whatsapp = 'https://wa.me/' + company.phone;
 export const phoneLabel = company.phone.replace(/^55(\d\d)(\d{5})(\d{4})$/, '($1) $2-$3');
 export const devfest = 'https://github.com/tavaresgmg/devfest-cerrado-2026';

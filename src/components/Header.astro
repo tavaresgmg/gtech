@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { whatsapp, greeting } from '../business';
+interface Props {
+  contactUrl?: string;
+}
+const { contactUrl = whatsapp + '?text=' + encodeURIComponent(greeting) } = Astro.props;
+---
+
+<a class="skip" href="#inicio">
+  Pular para o conteúdo
+</a>
+<header>
+  <div class="wrap head">
+    <a href="/" aria-label="GTech, página inicial">
+      <img class="logo" alt="GTech" src="/marca/gtech.svg" width="1536" height="540" />
+    </a>
+    <nav aria-label="Principal" id="menu">
+      <a href="/#servicos">Serviços</a>
+      <a href="/#projetos">Projetos</a>
+      <a href="/#processo">Como funciona</a>
+      <a href="/sobre/" aria-current={Astro.url.pathname === '/sobre/' ? 'page' : undefined}>
+        Sobre
+      </a>
+    </nav>
+    <a
+      class="button dark"
+      aria-label="Falar no WhatsApp"
+      href={contactUrl}
+      target="_blank"
+      rel="noopener"
+    >
+      <Icon name="chat" /> <span>Falar no WhatsApp</span>
+    </a>
+    <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu de navegação">
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const menu = document.querySelector('nav')!;
+  const open = (on: boolean) => {
+    toggle.setAttribute('aria-expanded', String(on));
+    menu.classList.toggle('active', on);
+  };
+  toggle.addEventListener('click', () => open(!menu.classList.contains('active')));
+  document.addEventListener('click', (e) => {
+    if (!toggle.contains(e.target as Node)) open(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('active')) {
+      open(false);
+      toggle.focus();
+    }
+  });
+</script>
+<style>
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+  }
+</style>

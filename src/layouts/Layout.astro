@@ -1,61 +1,79 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { company } from '../business';
 interface Props {
   title?: string;
   description?: string;
   service?: string;
+  contactUrl?: string;
 }
 const {
   title = 'GTech | Sistemas sob medida, aplicativos e sites em Goiânia',
   description = 'Desenvolvimento de software em Goiânia com atendimento remoto em todo o Brasil. Sistemas personalizados, sites, aplicativos e automações com Guilherme Tavares.',
   service,
+  contactUrl,
 } = Astro.props;
 const url = new URL(Astro.url.pathname, company.url).href;
 const socialBase =
   process.env.CF_PAGES_BRANCH === 'main' ? company.url : process.env.CF_PAGES_URL || company.url;
 const provider = company.url + '#empresa';
 const brazil = { '@type': 'Country', name: 'Brasil' };
-const schema = service
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: service,
-      description,
-      url,
-      serviceType: service,
-      provider: { '@type': 'Organization', '@id': provider, name: 'GTech', url: company.url },
-      areaServed: brazil,
-    }
-  : {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': provider,
-      name: 'GTech',
-      legalName: company.name,
-      url,
-      description,
-      logo: new URL('marca/gtech-perfil.png', company.url).href,
-      taxID: company.cnpj,
-      foundingDate: company.founded,
-      telephone: '+' + company.phone,
-      email: company.email,
-      areaServed: brazil,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: company.street,
-        addressLocality: company.city,
-        addressRegion: company.state,
-        postalCode: company.zip,
-        addressCountry: 'BR',
-      },
-      member: {
-        '@type': 'Person',
-        name: 'Guilherme Tavares',
-        jobTitle: 'Engenheiro de software',
-        sameAs: company.linkedin,
-      },
-    };
+const person = {
+  '@type': 'Person',
+  '@id': company.url + 'sobre/#guilherme',
+  name: 'Guilherme Tavares',
+  jobTitle: 'Engenheiro de software',
+  url: company.url + 'sobre/',
+  sameAs: company.linkedin,
+};
+const schema =
+  Astro.url.pathname === '/sobre/'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: title,
+        description,
+        url,
+        mainEntity: person,
+        about: { '@type': 'Organization', '@id': provider, name: 'GTech', url: company.url },
+      }
+    : service
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: service,
+          description,
+          url,
+          serviceType: service,
+          provider: { '@type': 'Organization', '@id': provider, name: 'GTech', url: company.url },
+          areaServed: brazil,
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          '@id': provider,
+          name: 'GTech',
+          legalName: company.name,
+          url,
+          description,
+          logo: new URL('marca/gtech-perfil.png', company.url).href,
+          taxID: company.cnpj,
+          foundingDate: company.founded,
+          telephone: '+' + company.phone,
+          email: company.email,
+          areaServed: brazil,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: company.street,
+            addressLocality: company.city,
+            addressRegion: company.state,
+            postalCode: company.zip,
+            addressCountry: 'BR',
+          },
+          founder: person,
+        };
 ---
 
 <!doctype html>
@@ -85,6 +103,8 @@ const schema = service
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body id="top">
+    <Header contactUrl={contactUrl} />
     <slot />
+    <Footer />
   </body>
 </html>

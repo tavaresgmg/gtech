@@ -89,7 +89,6 @@ nav,
 .link,
 .actions,
 .symbols,
-footer .wrap,
 .demo-head {
   display: flex;
   align-items: center;
@@ -502,15 +501,6 @@ form .button {
   max-width: none;
   text-align: center;
 }
-footer .wrap {
-  padding-block: 27px;
-  gap: 12px;
-  border-top: 1px solid #fff3;
-  font-size: 14px;
-}
-footer .link {
-  margin-left: auto;
-}
 @media (min-width: 1660px) {
   .landscape {
     width: calc(50vw + 320px);
@@ -727,16 +717,6 @@ footer .link {
   }
   #contato .link {
     margin-top: 14px;
-  }
-  footer .wrap {
-    font-size: 12px;
-  }
-  footer img {
-    display: none;
-  }
-  footer .link {
-    flex-shrink: 0;
-    gap: 5px;
   }
   .service h2 {
     font-size: 18px;
