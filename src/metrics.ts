@@ -56,6 +56,10 @@ function start() {
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleId;
     document.head.append(tag);
   }
+  const queue: [string, Record<string, string>][] = [];
+  posthogEvent = (name, details) => {
+    if (queue.length < 20) queue.push([name, details]);
+  };
   import('posthog-js')
     .then(({ default: ph }) => {
       if (!allowed) return;
@@ -64,7 +68,16 @@ function start() {
         ui_host: 'https://us.posthog.com',
         persistence: 'localStorage',
         person_profiles: 'never',
-        autocapture: false,
+        autocapture: {
+          dom_event_allowlist: ['click'],
+          element_allowlist: ['a', 'button'],
+          css_selector_ignorelist: ['form', '#metrics', '[data-preferences]'],
+          element_attribute_ignorelist: ['href', 'value'],
+          capture_value_css_selector_allowlist: [],
+          capture_copied_text: false,
+        },
+        mask_all_text: true,
+        mask_all_element_attributes: true,
         rageclick: false,
         capture_dead_clicks: false,
         capture_pageview: false,
@@ -83,6 +96,8 @@ function start() {
         before_send: (event) => {
           if (!event || !allowed) return null;
           const p = event.properties;
+          // O destino do WhatsApp pode conter uma mensagem pronta.
+          delete p.$external_click_url;
           p.$current_url = page;
           p.$referrer = referrer;
           p.$referring_domain = referrer ? new URL(referrer).hostname : '$direct';
@@ -100,6 +115,7 @@ function start() {
         Object.fromEntries(Object.entries(campaign).map(([k, v]) => ['utm_' + k, v])),
       );
       posthogEvent = (name, details) => ph.capture(name, details);
+      for (const [name, details] of queue) posthogEvent(name, details);
       stopPosthog = () => ph.opt_out_capturing();
     })
     .catch(() => {
