@@ -25,6 +25,14 @@ function start() {
     const value = query.get('utm_' + name);
     if (value && /^[a-z0-9._-]{1,64}$/i.test(value)) campaign[name] = value;
   }
+  // O Google pode ler a URL do navegador mesmo com page_location definido.
+  // Conserve a seleção do formulário e âncoras internas, sem parâmetros livres.
+  const safe = new URL(page);
+  const service = query.get('servico');
+  if (service && ['site', 'system', 'app', 'connect', 'edit'].includes(service))
+    safe.searchParams.set('servico', service);
+  if (document.getElementById(location.hash.slice(1))) safe.hash = location.hash;
+  if (safe.href !== location.href) history.replaceState(history.state, '', safe);
   const external = referrer && referrer !== location.origin ? new URL(referrer).hostname : '';
   let source = campaign.source || external || 'direto';
   try {
@@ -41,7 +49,9 @@ function start() {
       ad_personalization: 'denied',
     });
     gtag('js', new Date());
+    gtag('set', { page_location: page, page_referrer: referrer });
     gtag('config', googleId, {
+      send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: page,
@@ -51,6 +61,7 @@ function start() {
       ...(campaign.campaign && { campaign_name: campaign.campaign }),
       ...props,
     });
+    gtag('event', 'page_view', { page_location: page, page_referrer: referrer, ...props });
     const tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + googleId;
