@@ -1,43 +1,36 @@
-# Astro Starter Kit: Minimal
+# GTech
+
+Sites, aplicativos e sistemas sob medida, desenvolvidos por [Guilherme Tavares](https://github.com/tavaresgmg) em Goiânia.
+
+[Visitar o site](https://gtechgo.com/) · [Ver projetos](https://gtechgo.com/#projetos) · [Palestras e encontros](https://gtechgo.com/sobre/#momentos)
+
+[![GTech — Problemas resolvidos com software](public/marca/gtech.jpg)](https://gtechgo.com/)
+
+## O que experimentar
+
+- **Cardápios interativos.** Monte um pedido, escolha os adicionais e confira o total nos [exemplos de hamburgueria e pizzaria](https://gtechgo.com/#exemplos).
+- **Aplicativo do DevFest Cerrado.** Veja as [telas e os resultados do evento](https://gtechgo.com/#devfest). O [código do app](https://github.com/tavaresgmg/devfest-cerrado-2026) fica em um repositório próprio.
+- **Galeria de eventos.** Abra uma foto e navegue por toque, botões ou teclado. O mesmo componente exibe as telas do aplicativo.
+
+## Desenvolvimento local
+
+Use Node.js 22 e npm. Na raiz do projeto, execute os comandos abaixo.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Para testar a versão estática, execute `npm run build` e depois `npm run preview`. A saída fica em `dist/`.
 
-## 🚀 Project Structure
+## Guia do código
 
-Inside of your Astro project, you'll see the following folders and files:
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [src/pages](src/pages) | Páginas, rotas de serviços e mapa do site |
+| [src/business.ts](src/business.ts) | Dados da empresa, serviços e contato |
+| [src/components/Moments.astro](src/components/Moments.astro) | Ordem, legendas e imagens responsivas dos eventos |
+| [src/components/GalleryDialog.astro](src/components/GalleryDialog.astro) | Visualização ampliada e navegação das fotos e telas |
+| [src/metrics.ts](src/metrics.ts) | Preferências de privacidade e métricas no domínio de produção |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+O site usa Astro e TypeScript. O Cloudflare Pages publica os arquivos estáticos. As métricas do Google Analytics e do PostHog dependem da escolha do visitante.

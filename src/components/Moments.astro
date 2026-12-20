@@ -12,6 +12,13 @@ import projeto from '../assets/momentos/reciclagem.webp';
 import agro from '../assets/momentos/agro-startup.webp';
 import publico from '../assets/momentos/devfest-publico.webp';
 import equipe from '../assets/momentos/devfest-equipe.webp';
+import astra from '../assets/momentos/astra-palco.webp';
+import coled from '../assets/momentos/ideathon-coled.webp';
+import ceia from '../assets/momentos/conecta-ceia.webp';
+import aws from '../assets/momentos/aws-codex.webp';
+import primeiro from '../assets/momentos/codex-primeiro.webp';
+import portera from '../assets/momentos/portera-day.webp';
+import retrato from '../assets/momentos/astra-commons.webp';
 
 const photos = [
   {
@@ -21,14 +28,14 @@ const photos = [
     credit: 'WO Fotografia',
   },
   {
+    src: astra, title: 'Astra Commons',
+    alt: 'Guilherme apresenta a oficina ao lado da pergunta “Qual trabalho vamos destravar juntos?”',
+    caption: 'No Astra Commons em Goiânia, comecei com uma pergunta para a turma. Qual tarefa do seu trabalho você gostaria de destravar com IA?',
+  },
+  {
     src: expo, title: 'Expo Favela Goiás',
     alt: 'Guilherme ao microfone no painel da Expo Favela Goiás',
     caption: 'Participei de uma conversa sobre como as maratonas de programação aproximam pessoas e comunidades.',
-  },
-  {
-    src: devday, title: 'DevDay Exchange',
-    alt: 'Vista da plateia por trás do púlpito do Hub Goiás',
-    caption: 'À frente da turma no DevDay Exchange, encontro da comunidade de desenvolvedores da OpenAI em Goiânia.',
   },
   {
     src: oficina, title: 'GO.IA Fest',
@@ -36,9 +43,9 @@ const photos = [
     caption: 'Mostrei como conectar o ChatGPT e o Codex às ferramentas que a turma já usava no trabalho.',
   },
   {
-    src: codex, title: 'Codex Community Meetup',
-    alt: 'Guilherme e os participantes do encontro reunidos na sala da oficina',
-    caption: 'A turma que se reuniu em Goiânia para testar o Codex em projetos de software.',
+    src: devday, title: 'DevDay Exchange',
+    alt: 'Vista da plateia por trás do púlpito do Hub Goiás',
+    caption: 'À frente da turma no DevDay Exchange, encontro da comunidade de desenvolvedores da OpenAI em Goiânia.',
   },
   {
     src: campus, title: 'Campus Party Brasília',
@@ -46,26 +53,61 @@ const photos = [
     caption: 'Na premiação do hackathon Cidadão Mais Seguro, na 17ª edição da Campus Party Brasil.',
   },
   {
+    src: coled, title: 'Ideathon COLED',
+    alt: 'Equipe com o cartaz de primeiro lugar no Ideathon COLED',
+    caption: 'Nossa equipe conquistou o primeiro lugar no Ideathon COLED, no Hub Goiás, em 2024.',
+  },
+  {
+    src: agro, title: 'Desafio Agro Startup',
+    alt: 'Equipe reunida no palco com o prêmio do Desafio Agro Startup',
+    caption: 'Nossa equipe ficou em terceiro lugar no Desafio Agro Startup 2025 com o SegVerde, um projeto para rastrear a origem dos alimentos.',
+    credit: 'Edmar Wellington',
+  },
+  {
     src: projeto, title: 'Hackathon no Hub Goiás',
     alt: 'Guilherme mostra um mapa de pontos de coleta na tela de um aplicativo',
     caption: 'Mostrei como encontrar pontos de coleta de recicláveis pelo celular.',
   },
   {
-    src: agro, title: 'Desafio Agro Startup',
-    alt: 'Equipe reunida no palco com o prêmio do Desafio Agro Startup',
-    caption: 'Com a equipe na premiação do Desafio Agro Startup, na PUC Goiás.',
-    credit: 'Edmar Wellington',
+    src: aws, title: 'AWS e Codex',
+    alt: 'Apresentação no auditório do Hub Goiás para as comunidades da AWS e do Codex',
+    caption: 'Mostrei como preparar um projeto para que agentes de IA possam trabalhar no código.',
   },
   {
-    src: publico, title: 'Público do DevFest',
-    alt: 'Fileiras de pessoas acompanhando a programação do DevFest Cerrado',
-    caption: 'Uma vista da plateia do DevFest Cerrado 2026 em Goiânia.',
-    credit: 'WO Fotografia',
+    src: retrato, title: 'Astra Commons · Goiânia',
+    alt: 'Guilherme Tavares diante do painel do Astra Commons',
+    caption: 'Nos bastidores do Astra Commons, em setembro de 2026.',
+  },
+  {
+    src: ceia, title: 'Conecta CEIA',
+    alt: 'Guilherme trabalhando no notebook durante o Conecta CEIA',
+    caption: 'No Conecta CEIA, em 2025, depois de ter trabalhado em projetos de pesquisa aplicada na UFG.',
+  },
+  {
+    src: primeiro, title: '1º Meetup Codex',
+    alt: 'Participantes do primeiro encontro da comunidade Codex em Goiânia',
+    caption: 'A primeira turma do Codex Community Meetup em Goiânia, em julho de 2026.',
+  },
+  {
+    src: codex, title: '2º Meetup Codex',
+    alt: 'Guilherme e os participantes do encontro reunidos na sala da oficina',
+    caption: 'No segundo encontro em Goiânia, em setembro de 2026, testamos o Codex em projetos de software.',
+  },
+  {
+    src: portera, title: 'Portera Day',
+    alt: 'Grupo reunido no auditório do Hub Goiás ao fim do Portera Day',
+    caption: 'Registro com a turma do Portera Day em Goiânia, em 2025.',
   },
   {
     src: equipe, title: 'Equipe do DevFest',
     alt: 'Guilherme ao lado da equipe do DevFest em frente ao painel do evento',
     caption: 'Com a equipe que organizou o DevFest Cerrado 2026.',
+    credit: 'WO Fotografia',
+  },
+  {
+    src: publico, title: 'Público do DevFest',
+    alt: 'Fileiras de pessoas acompanhando a programação do DevFest Cerrado',
+    caption: 'Uma vista da plateia do DevFest Cerrado 2026 em Goiânia.',
     credit: 'WO Fotografia',
   },
 ];
@@ -90,6 +132,13 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
           <div class="mosaic">
             {group.map(({src, title, alt, caption, credit}, i) => (
               <a
+                class:list={{
+                  lead: !index && i === 0,
+                  portrait: src.height > src.width,
+                  wide: src === retrato || src === publico,
+                  stage: src === astra,
+                  audience: src === devday,
+                }}
                 href={src.src}
                 data-slide
                 data-caption={caption}
@@ -101,7 +150,7 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
                   src={src}
                   alt={alt}
                   widths={[240, 420, 680, 960, 1360].filter(w => w < src.width)}
-                  sizes={i === 0
+                  sizes={i === 0 || src === retrato || src === publico
                     ? '(max-width: 760px) 87vw, (max-width: 1560px) 44vw, 680px'
                     : '(max-width: 760px) 43vw, (max-width: 1560px) 29vw, 450px'}
                   format="webp"
@@ -132,7 +181,7 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
     grid-template-columns: 2fr 1fr 1fr;
     gap: clamp(10px, 1vw, 18px);
   }
-  details .mosaic { grid-template-columns: .88fr 1fr 1fr; margin-top: 24px; }
+  details .mosaic { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: 24px; }
   a {
     position: relative;
     isolation: isolate;
@@ -144,7 +193,11 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
     border-radius: 13px;
     cursor: zoom-in;
   }
-  a:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .lead, .portrait { grid-row: span 2; aspect-ratio: auto; }
+  .wide { grid-column: span 2; aspect-ratio: auto; }
+  .stage img { object-position: 15% center; }
+  .audience img { object-position: 75% center; }
+  .wide img { object-position: center 30%; }
   img {
     position: absolute;
     inset: 0;
@@ -163,7 +216,7 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
     background: linear-gradient(transparent, #020918d9 74%);
     text-wrap: balance;
   }
-  a:first-child span { font-size: clamp(23px, 2.2vw, 36px); }
+  a.lead span { font-size: clamp(23px, 2.2vw, 36px); }
   a svg {
     position: absolute;
     top: 12px;
@@ -195,13 +248,12 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
   summary:hover { background: #ffffff1c; }
   @media (max-width: 760px) {
     .mosaic, details .mosaic { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    a:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 1.5; }
-    details a:first-child { aspect-ratio: 1.3; background: #101f35; }
-    details a:first-child img { object-fit: contain; }
+    .lead { grid-row: auto; grid-column: span 2; aspect-ratio: 1.5; }
+    .portrait img { object-fit: contain; }
+    .wide { aspect-ratio: 1.75; }
     a { aspect-ratio: 1.12; border-radius: 9px; }
-    .mosaic a:nth-child(3) img { object-position: 70% center; }
     a span { padding: 2em 10px 12px; font-size: clamp(15px,3.6vw,20px); }
-    a:first-child span { padding: 2em 16px 16px; }
+    a.lead span { padding: 2em 16px 16px; }
     a svg { width: 26px; height: 26px; top: 7px; right: 7px; padding: 4px; }
   }
 </style>
