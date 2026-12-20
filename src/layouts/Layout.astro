@@ -1,57 +1,38 @@
 ---
 import '../styles/global.css';
-
-interface Props {
-	title: string;
-	description?: string;
-}
-
-const { 
-    title, 
-    description = "GTech - Engenharia de Software de Alta Fidelidade. Transformamos complexidade em vantagem competitiva." 
-} = Astro.props;
+const title = 'GTech | Sistemas sob medida, aplicativos e automações';
+const description =
+  'Fale com Guilherme Tavares, engenheiro de software da GTech. Desenvolvimento de sistemas, sites, aplicativos, integrações e melhorias em projetos existentes.';
+const url = 'https://gtechgo.com/';
+const socialBase = process.env.CF_PAGES_URL || url;
 ---
 
 <!doctype html>
-<html lang="pt-BR" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/webp" href="/assets/logo.webp" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title} | GTech</title>
-        
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-        
-        <!-- Open Graph / Social -->
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content="/assets/logo.webp" />
-	</head>
-	<body class="bg-[#050505] text-white font-['Inter'] antialiased selection:bg-blue-500/30">
-		<slot />
-	</body>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf4eb" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/InstrumentSans.ttf" as="font" type="font/ttf" crossorigin />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('marca/gtech.jpg', socialBase).href} />
+    <meta
+      property="og:image:alt"
+      content="GTech. Problemas resolvidos com software. Um lobo-guará no Cerrado."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <slot />
+  </body>
 </html>
-
-<style is:global>
-	:root {
-		--accent: 37, 99, 235;
-		--accent-gradient: linear-gradient(
-			45deg,
-			rgb(var(--accent)),
-			#4f46e5 30%,
-			white 60%
-		);
-	}
-    
-    /* Smooth Transitions */
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation-duration: 0.5s;
-    }
-</style>

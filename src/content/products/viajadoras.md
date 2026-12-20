@@ -1,9 +1,9 @@
 ---
 name: "Viajadoras"
-description: "A rede de apoio definitiva para viajantes globais. Utiliza tecnologia geoespacial e monitoramento em tempo real para garantir segurança feminina em qualquer destino."
+description: "Como encontrar companhia para viajar ou sair na própria cidade? No Viajadoras, mulheres criam planos, encontram grupos por destino e combinam os detalhes pelo chat."
 icon: "/assets/viajadoras-logo.webp"
-link: "https://viajadoras.com"
-badge: "Live"
+link: "https://viajadoras.com/"
+badge: "Aplicativo · Comunidade"
 status: "live"
 order: 1
 ---

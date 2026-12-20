@@ -10,9 +10,10 @@ const productsCollection = defineCollection({
     badge: z.string(),
     status: z.enum(['live', 'beta']),
     order: z.number(),
+    featured: z.boolean().default(true),
   }),
 });
 
 export const collections = {
-  'products': productsCollection,
+  products: productsCollection,
 };
