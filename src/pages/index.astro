@@ -1,5 +1,5 @@
 ---
-import Credentials from '../components/Credentials.astro';
+import About from '../components/About.astro';
 import EventCase from '../components/EventCase.astro';
 import Menus from '../components/Menus.astro';
 import { services, serviceUrl, company, phoneLabel, whatsapp } from '../business';
@@ -109,32 +109,7 @@ const stages = [
         </ol>
       </div>
     </section>
-    <section id="sobre" class="wrap block">
-      <div class="split">
-        <div>
-          <div class="eyebrow">Sobre a GTech</div>
-          <h2>
-            Você fala direto
-            <br />
-            com quem desenvolve.
-          </h2>
-          <a class="link profile" href={company.linkedin} target="_blank" rel="noopener">
-            Guilherme no LinkedIn <Icon name="arrow" />
-          </a>
-        </div>
-        <div>
-          <p>
-            Sou Guilherme Tavares, engenheiro de software à frente da GTech. Trabalho com projetos de
-            clientes e desenvolvo produtos próprios, como o Viajadoras.
-          </p>
-          <p>
-            Se você ainda está decidindo entre adaptar uma ferramenta e criar um sistema, podemos começar
-            por aí. A primeira conversa serve para entender o que vale a pena construir.
-          </p>
-        </div>
-      </div>
-      <Credentials />
-    </section>
+    <About />
     <section class="wrap block split faq">
       <div>
         <div class="eyebrow">Antes de contratar</div>

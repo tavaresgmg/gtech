@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/guilherme-tavares-devfest.webp';
+import { company } from '../business';
+import Icon from './Icon.astro';
+import Credentials from './Credentials.astro';
+---
+
+<section id="sobre" class="wrap block" aria-labelledby="about-name">
+  <div class="bio">
+    <div class="portrait">
+      <Image
+        src={portrait}
+        alt="Guilherme Tavares apresentando o aplicativo do DevFest Cerrado 2026 em Goiânia"
+        widths={[600, 900, 1350, 1800]}
+        sizes="(max-width: 760px) 480px, (max-width: 1250px) 68vw, 850px"
+        width={900}
+        quality={88}
+        format="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="story">
+      <div class="eyebrow">Sobre mim</div>
+      <h2 id="about-name">Guilherme Tavares</h2>
+      <p>
+        Sou engenheiro de software e fundador da GTech. Aqui, você fala direto comigo, da primeira
+        conversa ao suporte depois da entrega.
+      </p>
+      <p>
+        Criei o Viajadoras para ajudar mulheres a encontrar companhia para sair e viajar.
+        Na foto, apresento o aplicativo que desenvolvi para o DevFest Cerrado 2026.
+      </p>
+      <p>
+        Fui o primeiro embaixador do Codex da OpenAI no Brasil. Em Goiânia, lidero a comunidade
+        AI Tinkerers, onde desenvolvedores e empreendedores mostram como usam inteligência artificial
+        em seus projetos.
+      </p>
+      <a class="link profile" href={company.linkedin} target="_blank" rel="noopener">
+        Ver meu perfil no LinkedIn <Icon name="arrow" />
+      </a>
+    </div>
+  </div>
+  <Credentials />
+</section>
+
+<style>
+  .bio {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: clamp(40px, 5vw, 84px);
+    padding-bottom: 18px;
+  }
+  .portrait {
+    justify-self: center;
+    width: min(32vw, 400px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 7px 8px 0 var(--orange);
+    background: #ebe3d8;
+  }
+  /* Keep the stage photograph intact and frame the speaker on the right. */
+  .portrait img {
+    width: 210%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -11.3%);
+  }
+  .story h2 {
+    margin: 16px 0 24px;
+  }
+  @media (max-width: 760px) {
+    .bio {
+      grid-template-columns: 100%;
+      gap: 36px;
+      padding-bottom: 0;
+    }
+    .portrait {
+      width: min(55vw, 226px);
+      box-shadow: 5px 6px 0 var(--orange);
+    }
+    .story h2 {
+      font-size: clamp(30px, 9.2vw, 42px);
+      margin: 14px 0 20px;
+    }
+  }
+</style>
