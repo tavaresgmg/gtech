@@ -1,98 +1,229 @@
 ---
 import { devfest } from '../business';
 import Icon from './Icon.astro';
+
+const screens = [
+  ['inicio', 'Início', 'Tela inicial do DevFest com acesso às mentorias e aos desafios do evento'],
+  ['mapa', 'Mapa', 'Mapa do Espaço Equatore com a localização das cinco trilhas de palestras'],
+  ['mascotes', 'Mascotes', 'Coleção de seis mascotes do Cerrado desbloqueados por QR Code'],
+];
 ---
 
 <article id="devfest">
   <div>
-    <small>Experiência de Guilherme · Sistema para eventos</small>
+    <small>Sistema para eventos · GDG Goiânia</small>
     <h3>DevFest Cerrado 2026</h3>
     <p>
-      Quando duas pessoas tentam reservar a última vaga de uma mentoria, quem fica com ela? No app que
-      desenvolvi para o GDG Goiânia, o sistema confirma uma única reserva e organiza a fila de espera. Se
-      a pessoa faltar, a vaga volta a ficar disponível.
+      Desenvolvi o app que ajudou o público a encontrar as salas, reservar mentorias e colecionar
+      mascotes pelo evento. Se alguém faltava, o sistema liberava a vaga para quem estava na fila de espera.
     </p>
+    <dl>
+      <div>
+        <dt>Pessoas cadastradas</dt>
+        <dd>533</dd>
+      </div>
+      <div>
+        <dt>Reservas de mentorias e workshops</dt>
+        <dd>233</dd>
+      </div>
+      <div>
+        <dt>Leituras de QR Code</dt>
+        <dd>6.282</dd>
+      </div>
+    </dl>
     <a href={devfest} class="link" target="_blank" rel="noopener">
-      Ver código e resultados no GitHub <Icon name="arrow" />
+      Ver projeto no GitHub <Icon name="arrow" />
     </a>
   </div>
-  <dl>
-    <div>
-      <dt>Pessoas cadastradas</dt>
-      <dd>533</dd>
+  <div class="screens" role="group" aria-label="Telas do aplicativo em modo de demonstração">
+    {screens.map(([slug, title, description]) => (
+      <a
+        href={'/marca/devfest-' + slug + '.webp'}
+        class="screen"
+        aria-haspopup="dialog"
+        target="_blank"
+        rel="noopener"
+        aria-label={'Ampliar tela de ' + title}
+      >
+        <img loading="lazy" width="390" height="800" src={'/marca/devfest-' + slug + '-390.webp'} alt={description} />
+        <span>
+          {title}
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6M6 10h8M10 6v8" />
+          </svg>
+        </span>
+      </a>
+    ))}
+  </div>
+  <dialog aria-labelledby="devfest-caption">
+    <div class="controls">
+      <button type="button" aria-label="Tela anterior"><Icon name="down" /></button>
+      <strong id="devfest-caption"></strong>
+      <button type="button" aria-label="Próxima tela"><Icon name="down" /></button>
+      <button type="button" aria-label="Fechar" autofocus>
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 5 14 14M5 19 19 5" />
+        </svg>
+      </button>
     </div>
-    <div>
-      <dt>Reservas de mentorias e workshops</dt>
-      <dd>233</dd>
-    </div>
-    <div>
-      <dt>Leituras de QR Code</dt>
-      <dd>6.282</dd>
-    </div>
-  </dl>
+    <div class="preview" aria-live="polite"></div>
+  </dialog>
 </article>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#devfest .screen')];
+  const dialog = document.querySelector<HTMLDialogElement>('#devfest dialog')!;
+  const [previous, next, close] = dialog.querySelectorAll('button');
+  let current = 0;
+  function show(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    const image = new Image(780, 1600);
+    image.alt = link.querySelector('img')!.alt;
+    image.src = link.href;
+    dialog.querySelector('.preview')!.replaceChildren(image);
+    dialog.querySelector('strong')!.textContent = link.textContent!.trim();
+  }
+  links.forEach((link, index) => {
+    link.addEventListener('click', (e) => {
+      if (!dialog.showModal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(index);
+      dialog.showModal();
+    });
+  });
+  previous.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  close.onclick = () => dialog.close();
+  dialog.onkeydown = (e) => {
+    if (e.key === 'ArrowLeft') previous.click();
+    if (e.key === 'ArrowRight') next.click();
+  };
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+</script>
 <style>
   article {
     margin-top: clamp(46px, 6vw, 88px);
     border-radius: 20px;
     background: #091932;
     color: var(--paper);
-    padding: clamp(28px, 4vw, 66px);
+    padding: clamp(28px, 3.6vw, 56px);
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 4fr 6fr;
     align-items: center;
-    gap: 6vw;
+    gap: 4vw;
   }
-  small {
-    color: #ffa77d;
-  }
-  h3 {
-    margin: 17px 0;
-  }
-  #devfest p {
-    color: #d4dce5;
-  }
+  small { color: #ffa77d; }
+  h3 { margin: 17px 0; }
+  #devfest p { color: #d4dce5; }
   .link {
     margin-top: 25px;
     border-bottom: 1px solid;
     padding-bottom: 4px;
   }
-  .link:hover {
-    color: #ffa77d;
-  }
-  dl {
-    margin: 0;
-  }
+  .link:hover, .screen:hover { color: #ffa77d; }
+  dl { margin: 18px 0 0; }
   dl div {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px 0;
+    padding: 12px 0;
   }
-  dl div + div {
-    border-top: 1px solid #faf4eb50;
-  }
+  dl div + div { border-top: 1px solid #faf4eb40; }
   dd {
-    font-size: clamp(32px, 3.2vw, 55px);
+    font-size: clamp(30px, 2.6vw, 44px);
     line-height: 1;
     color: #ff793e;
     font-weight: 650;
     letter-spacing: -0.04em;
     margin: 0;
   }
-  @media (max-width: 760px) {
-    article {
-      grid-template-columns: 100%;
-      gap: 12px;
-      padding: 25px 20px;
-    }
-    .link,
-    dt {
-      font-size: 15px;
-    }
-    small {
-      font-size: 10px;
-    }
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3%;
+    align-items: center;
+  }
+  .screen {
+    cursor: zoom-in;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 0 0 1px #748398, 0 16px 24px #010a1940;
+    border: 4px solid #101420;
+    border-radius: 11% / 5.5%;
+  }
+  .screen span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 14px;
+  }
+  dialog {
+    position: fixed;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: white;
+    margin: auto;
+    max-width: none;
+    max-height: none;
+    width: min(92vw, 420px, calc((100dvh - 86px) * 0.4875));
+    overflow: visible;
+  }
+  dialog::backdrop { background: #020917e8; }
+  :global(html:has(#devfest dialog[open])) { overflow: hidden; }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 12px;
+    width: max(245px, 100%);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .controls strong { flex: 1; text-align: center; }
+  .controls button {
+    background: #ffffff1f;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .controls button:hover { background: #ffffff38; }
+  .controls button:first-child :global(svg) { transform: rotate(90deg); }
+  .controls button:nth-of-type(2) :global(svg) { transform: rotate(-90deg); }
+  .preview :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    background: #eee;
+  }
+  @media (max-width: 1040px) {
+    article { grid-template-columns: 100%; gap: 36px; }
+    .screens { width: min(100%, 620px); margin: auto; }
+  }
+  @media (max-width: 650px) {
+    article { padding: 26px 20px; gap: 30px; }
+    .link, dt { font-size: 15px; }
+    small { font-size: 10px; }
+    .screen { font-size: 13px; }
+    .screen img { border-width: 2px; }
+    .screen span { gap: 3px; padding-top: 10px; }
+    .screen svg { width: 13px; }
+  }
+  @media (max-width: 369px) {
+    .screen svg { display: none; }
   }
 </style>
