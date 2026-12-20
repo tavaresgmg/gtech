@@ -1,0 +1,98 @@
+---
+import { devfest } from '../business';
+import Icon from './Icon.astro';
+---
+
+<article id="devfest">
+  <div>
+    <small>Experiência de Guilherme · Sistema para eventos</small>
+    <h3>DevFest Cerrado 2026</h3>
+    <p>
+      Quando duas pessoas tentam reservar a última vaga de uma mentoria, quem fica com ela? No app que
+      desenvolvi para o GDG Goiânia, o sistema confirma uma única reserva e organiza a fila de espera. Se
+      a pessoa faltar, a vaga volta a ficar disponível.
+    </p>
+    <a href={devfest} class="link" target="_blank" rel="noopener">
+      Ver código e resultados no GitHub <Icon name="arrow" />
+    </a>
+  </div>
+  <dl>
+    <div>
+      <dt>Pessoas cadastradas</dt>
+      <dd>533</dd>
+    </div>
+    <div>
+      <dt>Reservas de mentorias e workshops</dt>
+      <dd>233</dd>
+    </div>
+    <div>
+      <dt>Leituras de QR Code</dt>
+      <dd>6.282</dd>
+    </div>
+  </dl>
+</article>
+<style>
+  article {
+    margin-top: clamp(46px, 6vw, 88px);
+    border-radius: 20px;
+    background: #091932;
+    color: var(--paper);
+    padding: clamp(28px, 4vw, 66px);
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 6vw;
+  }
+  small {
+    color: #ffa77d;
+  }
+  h3 {
+    margin: 17px 0;
+  }
+  #devfest p {
+    color: #d4dce5;
+  }
+  .link {
+    margin-top: 25px;
+    border-bottom: 1px solid;
+    padding-bottom: 4px;
+  }
+  .link:hover {
+    color: #ffa77d;
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+  }
+  dl div + div {
+    border-top: 1px solid #faf4eb50;
+  }
+  dd {
+    font-size: clamp(32px, 3.2vw, 55px);
+    line-height: 1;
+    color: #ff793e;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    article {
+      grid-template-columns: 100%;
+      gap: 12px;
+      padding: 25px 20px;
+    }
+    .link,
+    dt {
+      font-size: 15px;
+    }
+    small {
+      font-size: 10px;
+    }
+  }
+</style>

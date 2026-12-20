@@ -1,0 +1,168 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { services, serviceUrl, whatsapp, phoneLabel, company } from '../../business';
+import Icon from '../../components/Icon.astro';
+import Menus from '../../components/Menus.astro';
+export function getStaticPaths() {
+  return services.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+interface Props {
+  item: (typeof services)[number];
+}
+const { item } = Astro.props;
+const link =
+  whatsapp +
+  '?text=' +
+  encodeURIComponent(
+    'Oi, Guilherme! Vim pelo site da GTech e quero falar sobre ' + item.name.toLowerCase() + '.',
+  );
+---
+
+<Layout title={item.title + ' | GTech'} description={item.intro} service={item.title}>
+  <header>
+    <div class="wrap head">
+      <a href="/" aria-label="GTech, início">
+        <img src="/marca/gtech.svg" width="1536" height="540" class="logo" alt="GTech" />
+      </a>
+      <a href={link} class="button dark" aria-label="Falar no WhatsApp">
+        <Icon name="chat" />
+        <span>Falar no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="wrap block top">
+      <div class="eyebrow">Goiânia · Atendimento em todo o Brasil</div>
+      <h1>{item.title}</h1>
+      <p>{item.intro}</p>
+      <div class="actions">
+        <a class="button orange" href={'/?servico=' + item.id + '#contato'}>
+          Pedir orçamento <Icon name="arrow" />
+        </a>
+        <a class="link" href={item.target}>
+          {item.proof} <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+    <section class="example">
+      <div class="wrap block">
+        <div class="eyebrow">Exemplo de projeto</div>
+        <h2>{item.example}</h2>
+        <ol>
+          {item.flow.map(([title, text], i) => (
+            <li>
+              <span>0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    {item.id === 'site' && (
+      <div class="wrap">
+        <Menus />
+      </div>
+    )}
+    <section class="wrap block split">
+      <div>
+        <div class="eyebrow">Antes de contratar</div>
+        <h2>{item.question}</h2>
+      </div>
+      <div>
+        <p>{item.answer}</p>
+        <p>
+          Na proposta, detalho a entrega, o que está incluído no suporte e como ficam as melhorias
+          futuras.
+        </p>
+      </div>
+    </section>
+    <section id="contato">
+      <div class="wrap block">
+        <div class="eyebrow">Converse com Guilherme Tavares</div>
+        <h2>{item.prompt}</h2>
+        <a class="button orange" href={link}>
+          <Icon name="chat" /> WhatsApp {phoneLabel}
+        </a>
+      </div>
+    </section>
+    <aside class="wrap">
+      <b>Outros serviços</b>
+      {services
+        .filter((s) => s.id !== item.id)
+        .map((s) => (
+          <a href={serviceUrl(s.slug)}>{s.name}</a>
+        ))}
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>
+        {company.name} · CNPJ {company.cnpj}
+      </span>
+      <a class="link" href="/">
+        Voltar à GTech
+      </a>
+    </div>
+  </footer>
+</Layout>
+<style>
+  h1 {
+    max-width: 19ch;
+    font-size: clamp(40px, 5.6vw, 88px);
+    text-wrap: balance;
+    line-height: 1.03;
+    overflow-wrap: anywhere;
+  }
+  .top p {
+    font-size: clamp(18px, 1.6vw, 24px);
+    max-width: 62ch;
+  }
+  .top {
+    background: url('/marca/guara.svg') right center / 19% auto no-repeat;
+    padding-right: 22%;
+  }
+  .example {
+    background: #eee6d9;
+  }
+  .actions,
+  aside {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .split h2,
+  #contato h2 {
+    font-size: clamp(32px, 3.4vw, 55px);
+    max-width: 30ch;
+  }
+  .split p + p {
+    margin-top: 18px;
+  }
+  #contato .button {
+    margin-top: 32px;
+  }
+  aside {
+    gap: 16px 32px;
+    padding-block: 34px;
+  }
+  aside a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    .top {
+      padding-right: 0;
+      background: none;
+    }
+    .eyebrow {
+      font-size: 10px;
+    }
+    h1 {
+      font-size: clamp(30px, 9.5vw, 52px);
+    }
+    .actions {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>

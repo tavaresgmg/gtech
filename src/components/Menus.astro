@@ -1,0 +1,273 @@
+---
+import Icon from './Icon.astro';
+const menus = [
+  {
+    id: 'hamburgueria',
+    brand: 'CHAPA 63',
+    kind: 'Hamburgueria',
+    dish: 'Duplo da casa',
+    description: 'Dois hambúrgueres, cheddar, picles e molho da casa no pão brioche.',
+    price: 32,
+    extras: [
+      ['Batata rústica', 9],
+      ['Bacon crocante', 5],
+    ],
+  },
+  {
+    id: 'pizzaria',
+    brand: 'Forno de Lua',
+    kind: 'Pizzaria',
+    dish: 'Margherita',
+    description: 'Tomate, muçarela e manjericão fresco. Pizza individual de 25 cm.',
+    price: 39,
+    extras: [
+      ['Tamanho família · 35 cm', 20],
+      ['Borda de queijo', 8],
+    ],
+  },
+] as const;
+---
+
+<section id="exemplos" aria-labelledby="menu-title">
+  <div class="eyebrow">Demonstrações interativas</div>
+  <h2 id="menu-title">Do cardápio ao pedido.</h2>
+  <p>
+    Experimente os adicionais e confira o resumo. As duas marcas são fictícias e nenhum pedido é enviado.
+  </p>
+  <div class="projects">
+    {menus.map((m) => (
+      <article class:list={['menu-demo', m.id]} data-base={m.price}>
+        <div class="restaurant">
+          <b>{m.brand}</b>
+          <span>{m.kind}</span>
+        </div>
+        <img
+          width="1536"
+          height="1024"
+          loading="lazy"
+          src={'/exemplos/' + m.id + '.webp'}
+          alt={m.dish}
+        />
+        <div class="choices">
+          <div class="dish">
+            <h3>{m.dish}</h3>
+            <b>R$ {m.price}</b>
+          </div>
+          <p>{m.description}</p>
+          {m.extras.map(([name, price]) => (
+            <label>
+              <input type="checkbox" value={price} data-option={name} />
+              {name}
+              <span>+ R$ {price}</span>
+            </label>
+          ))}
+          <div class="count">
+            <button
+              type="button"
+              data-change="-1"
+              disabled
+              aria-label={'Remover uma unidade de ' + m.dish}
+            >
+              −
+            </button>
+            <strong>1</strong>
+            <button type="button" data-change="1" aria-label={'Adicionar uma unidade de ' + m.dish}>
+              +
+            </button>
+            <output aria-live="polite">R$ {m.price},00</output>
+          </div>
+          <details>
+            <summary>Conferir pedido</summary>
+            <p aria-live="polite"></p>
+          </details>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="link" href="/?servico=site#contato">
+    Quero um site para o meu negócio <Icon name="arrow" />
+  </a>
+</section>
+<script>
+  for (const menu of document.querySelectorAll<HTMLElement>('.menu-demo')) {
+    const format = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const controls = menu.querySelectorAll<HTMLButtonElement>('button[data-change]');
+    let count = 1;
+    function update() {
+      const extras = Array.from(menu.querySelectorAll<HTMLInputElement>('input:checked'));
+      const price = extras.reduce((sum, input) => sum + Number(input.value), Number(menu.dataset.base));
+      const total = format.format(price * count);
+      menu.querySelector('output')!.textContent = total;
+      menu.querySelector('strong')!.textContent = String(count);
+      controls[0].disabled = count === 1;
+      controls[1].disabled = count === 20;
+      const order = [menu.querySelector('h3')!.textContent, ...extras.map((i) => i.dataset.option)].join(
+        ' + ',
+      );
+      menu.querySelector('details p')!.textContent =
+        count + ' × ' + order + ' · Total de ' + total + '.';
+    }
+    menu.addEventListener('change', update);
+    for (const button of controls)
+      button.addEventListener('click', () => {
+        count = Math.min(20, Math.max(1, count + Number(button.dataset.change)));
+        update();
+      });
+    update();
+  }
+</script>
+<style>
+  #exemplos {
+    border-top: 1px solid var(--line);
+    margin-top: clamp(55px, 6vw, 95px);
+    padding-top: clamp(55px, 6vw, 95px);
+  }
+  #exemplos > p {
+    margin-top: 18px;
+    max-width: 66ch;
+  }
+  #exemplos > a {
+    margin-top: 28px;
+    border-bottom: 1px solid;
+    padding-bottom: 4px;
+  }
+  .projects {
+    align-items: start;
+  }
+  .menu-demo {
+    --tone: #971b0b;
+    --paperMenu: #ffedc6;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #fffdfa;
+    border: 1px solid #17120d20;
+  }
+  .pizzaria {
+    --tone: #114737;
+    --paperMenu: #fff2d8;
+  }
+  .restaurant,
+  .dish,
+  .count,
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .restaurant {
+    padding: 16px 6%;
+    background: var(--tone);
+    color: var(--paperMenu);
+    font-size: 14px;
+  }
+  .restaurant b {
+    font-size: clamp(21px, 2.3vw, 34px);
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .pizzaria .restaurant b,
+  .pizzaria h3 {
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+  .hamburgueria .restaurant b {
+    transform: skew(-9deg);
+    font-weight: 700;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.15;
+    object-fit: cover;
+  }
+  .choices {
+    padding: 5% 6% 6%;
+  }
+  .dish {
+    color: var(--tone);
+  }
+  .dish b {
+    white-space: nowrap;
+    font-size: 20px;
+  }
+  h3 {
+    font-size: clamp(24px, 2.3vw, 38px);
+    margin: 0;
+  }
+  .choices > p {
+    min-height: 3.1em;
+  }
+  .choices p {
+    margin: 12px 0 18px;
+    font-size: 16px;
+  }
+  label {
+    border-top: 1px solid #0002;
+    padding: 13px 0;
+    margin: 0;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--tone);
+    margin: 0;
+    flex-shrink: 0;
+  }
+  label span {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .count {
+    padding: 16px 0;
+    border-top: 1px solid #0002;
+  }
+  .count button {
+    border: 1px solid #10101036;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    background: none;
+    font-size: 22px;
+  }
+  .count button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  output {
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 650;
+  }
+  summary {
+    background: var(--tone);
+    color: white;
+    padding: 14px;
+    border-radius: 9px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details p {
+    padding: 12px;
+    background: var(--paperMenu);
+    border-radius: 10px;
+  }
+  @media (max-width: 500px) {
+    label,
+    .restaurant {
+      font-size: 14px;
+      gap: 7px;
+    }
+    .choices p {
+      font-size: 15px;
+    }
+    output,
+    .dish b {
+      font-size: 18px;
+    }
+  }
+</style>

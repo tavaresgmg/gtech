@@ -1,4 +1,8 @@
 ---
+import Credentials from '../components/Credentials.astro';
+import EventCase from '../components/EventCase.astro';
+import Menus from '../components/Menus.astro';
+import { services, serviceUrl, company, phoneLabel, whatsapp } from '../business';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -8,32 +12,8 @@ import { getCollection } from 'astro:content';
 const products = (await getCollection('products', ({ data }) => data.featured)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const phone = '5562984610130';
-const email = 'tavaresgmg@gmail.com';
-const whatsapp = 'https://wa.me/' + phone;
+const { email } = company;
 const greeting = 'Oi, Guilherme! Vi o site da GTech e queria conversar sobre um projeto.';
-const services = [
-  {
-    id: 'system',
-    name: 'Sistemas sob medida',
-    copy: 'Organize pedidos, estoque e atendimento em um só lugar.',
-  },
-  {
-    id: 'app',
-    name: 'Sites e aplicativos',
-    copy: 'Apresente seu negócio ou lance a primeira versão de um produto.',
-  },
-  {
-    id: 'connect',
-    name: 'Automações',
-    copy: 'Integre ferramentas e evite digitar os mesmos dados duas vezes.',
-  },
-  {
-    id: 'edit',
-    name: 'Projetos pontuais',
-    copy: 'Corrija uma falha ou adicione uma função ao sistema que já usa.',
-  },
-] as const;
 const stages = [
   [
     'Conversa inicial',
@@ -45,7 +25,15 @@ const stages = [
   ],
   [
     'Desenvolvimento',
-    'Você acompanha o trabalho, testa as entregas e dá retorno antes de colocarmos a solução em uso.',
+    'Você acompanha o andamento, testa uma versão e me mostra o que precisa de ajuste.',
+  ],
+  [
+    'Entrega',
+    'Coloco a solução no ar, confiro os fluxos principais com você e mostro à equipe como usar o que foi desenvolvido.',
+  ],
+  [
+    'Suporte',
+    'Depois da entrega, acompanho as dúvidas de uso e as correções previstas na proposta. Para novas funções, combinamos prazo e valor à parte.',
   ],
 ];
 ---
@@ -84,7 +72,7 @@ const stages = [
     <section class="services" id="servicos" aria-label="Serviços">
       <div class="wrap grid">
         {services.map((item) => (
-          <a href="#contato" class="service" data-topic={item.id}>
+          <a href={serviceUrl(item.slug)} class="service">
             <div class="symbols">
               <Icon name={item.id} />
               <Icon name="arrow" />
@@ -103,12 +91,14 @@ const stages = [
           <ProductCard product={product} />
         ))}
       </div>
+      <EventCase />
+      <Menus />
     </section>
     <section id="processo">
       <div class="wrap block">
         <div class="eyebrow">Como funciona</div>
-        <h2>Da conversa à entrega.</h2>
-        <ol>
+        <h2>Da primeira conversa ao suporte.</h2>
+        <ol class="steps">
           {stages.map(([title, copy], i) => (
             <li>
               <span>0{i + 1}</span>
@@ -119,24 +109,67 @@ const stages = [
         </ol>
       </div>
     </section>
-    <section id="sobre" class="wrap block split">
+    <section id="sobre" class="wrap block">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Sobre a GTech</div>
+          <h2>
+            Você fala direto
+            <br />
+            com quem desenvolve.
+          </h2>
+          <a class="link profile" href={company.linkedin} target="_blank" rel="noopener">
+            Guilherme no LinkedIn <Icon name="arrow" />
+          </a>
+        </div>
+        <div>
+          <p>
+            Sou Guilherme Tavares, engenheiro de software à frente da GTech. Trabalho com projetos de
+            clientes e desenvolvo produtos próprios, como o Viajadoras.
+          </p>
+          <p>
+            Se você ainda está decidindo entre adaptar uma ferramenta e criar um sistema, podemos começar
+            por aí. A primeira conversa serve para entender o que vale a pena construir.
+          </p>
+        </div>
+      </div>
+      <Credentials />
+    </section>
+    <section class="wrap block split faq">
       <div>
-        <div class="eyebrow">Sobre a GTech</div>
-        <h2>
-          Você fala direto
-          <br />
-          com quem desenvolve.
-        </h2>
+        <div class="eyebrow">Antes de contratar</div>
+        <h2>Dúvidas frequentes.</h2>
       </div>
       <div>
-        <p>
-          Sou Guilherme Tavares, engenheiro de software à frente da GTech. Trabalho com projetos de
-          clientes e desenvolvo produtos próprios, como o Viajadoras.
-        </p>
-        <p>
-          Se você ainda está decidindo entre adaptar uma ferramenta e criar um sistema, podemos começar
-          por aí. A primeira conversa serve para entender o que vale a pena construir.
-        </p>
+        <details>
+          <summary>Posso contratar de outra cidade ou estado?</summary>
+          <p>
+            Sim. Atendo remotamente em todo o Brasil. Podemos conversar por chamada ou WhatsApp, revisar
+            a proposta e testar cada entrega a distância.
+          </p>
+        </details>
+        <details>
+          <summary>Quanto custa desenvolver um sistema?</summary>
+          <p>
+            O valor depende dos fluxos, do número de perfis de acesso e das integrações. Para estimar,
+            preciso entender quem vai usar o sistema, qual tarefa ele deve resolver e o que você usa
+            hoje.
+          </p>
+        </details>
+        <details>
+          <summary>É possível contratar só uma melhoria?</summary>
+          <p>
+            Sim. Podemos começar com uma correção, um relatório ou uma integração. Antes da proposta,
+            verifico se há acesso ao código e se o sistema permite a mudança.
+          </p>
+        </details>
+        <details>
+          <summary>O suporte está incluído?</summary>
+          <p>
+            O prazo, os canais de atendimento e as correções incluídas ficam definidos na proposta. Se
+            precisar de acompanhamento contínuo, podemos combinar a manutenção separadamente.
+          </p>
+        </details>
       </div>
     </section>
     <section id="contato">
@@ -145,6 +178,11 @@ const stages = [
           <div class="eyebrow">Orçamento</div>
           <h2>O que você quer resolver?</h2>
           <p>Conte um pouco da sua rotina ou da sua ideia. Pode escrever do seu jeito.</p>
+          <div>
+            <a class="link" href={whatsapp} target="_blank" rel="noopener">
+              <Icon name="chat" /> WhatsApp {phoneLabel}
+            </a>
+          </div>
           <a class="link" href={'mailto:' + email}>
             {email} <Icon name="arrow" />
           </a>
@@ -204,6 +242,9 @@ const stages = [
   });
   const form = document.querySelector('form')!;
   const topic = document.querySelector<HTMLSelectElement>('#topic')!;
+  const serviceKey = new URLSearchParams(location.search).get('servico');
+  if (serviceKey && Array.from(topic.options).some((o) => o.value === serviceKey))
+    topic.value = serviceKey;
   document.querySelectorAll<HTMLAnchorElement>('a[data-topic]').forEach((a) => {
     a.addEventListener('click', () => {
       topic.value = a.dataset.topic ?? '';
@@ -211,7 +252,9 @@ const stages = [
   });
   form.addEventListener('formdata', (event) => {
     const data = event.formData;
-    const subject = topic.value ? 'Assunto: ' + topic.selectedOptions[0].textContent : '';
+    const subject = topic.value
+      ? 'Tenho interesse em ' + topic.selectedOptions[0].textContent?.toLowerCase() + '.'
+      : '';
     const message = String(data.get('text') || '').trim();
     data.set('text', [form.dataset.greeting, subject, message].filter(Boolean).join('\n'));
   });

@@ -1,10 +1,61 @@
 ---
 import '../styles/global.css';
-const title = 'GTech | Sistemas sob medida, aplicativos e automações';
-const description =
-  'Fale com Guilherme Tavares, engenheiro de software da GTech. Desenvolvimento de sistemas, sites, aplicativos, integrações e melhorias em projetos existentes.';
-const url = 'https://gtechgo.com/';
-const socialBase = process.env.CF_PAGES_URL || url;
+import { company } from '../business';
+interface Props {
+  title?: string;
+  description?: string;
+  service?: string;
+}
+const {
+  title = 'GTech | Sistemas sob medida, aplicativos e sites em Goiânia',
+  description = 'Desenvolvimento de software em Goiânia com atendimento remoto em todo o Brasil. Sistemas personalizados, sites, aplicativos e automações com Guilherme Tavares.',
+  service,
+} = Astro.props;
+const url = new URL(Astro.url.pathname, company.url).href;
+const socialBase =
+  process.env.CF_PAGES_BRANCH === 'main' ? company.url : process.env.CF_PAGES_URL || company.url;
+const provider = company.url + '#empresa';
+const brazil = { '@type': 'Country', name: 'Brasil' };
+const schema = service
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service,
+      description,
+      url,
+      serviceType: service,
+      provider: { '@type': 'Organization', '@id': provider, name: 'GTech', url: company.url },
+      areaServed: brazil,
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': provider,
+      name: 'GTech',
+      legalName: company.name,
+      url,
+      description,
+      logo: new URL('marca/gtech-perfil.png', company.url).href,
+      taxID: company.cnpj,
+      foundingDate: company.founded,
+      telephone: '+' + company.phone,
+      email: company.email,
+      areaServed: brazil,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: company.street,
+        addressLocality: company.city,
+        addressRegion: company.state,
+        postalCode: company.zip,
+        addressCountry: 'BR',
+      },
+      member: {
+        '@type': 'Person',
+        name: 'Guilherme Tavares',
+        jobTitle: 'Engenheiro de software',
+        sameAs: company.linkedin,
+      },
+    };
 ---
 
 <!doctype html>
@@ -31,6 +82,7 @@ const socialBase = process.env.CF_PAGES_URL || url;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body id="top">
     <slot />

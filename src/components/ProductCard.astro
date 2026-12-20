@@ -8,7 +8,7 @@ const { product } = Astro.props;
 const { name, description, link, badge, icon } = product.data;
 ---
 
-<article>
+<article id={product.slug}>
   {product.slug === 'viajadoras' ? (
     <div class="showcase phones">
       <img
@@ -53,6 +53,20 @@ const { name, description, link, badge, icon } = product.data;
     <small>{badge}</small>
     <h3>{name}</h3>
     <p>{description}</p>
+    {product.slug === 'viajadoras' && (
+      <div class="store-links">
+        <a href="https://apps.apple.com/br/app/viajadoras/id6755790482" target="_blank" rel="noopener">
+          App Store <Icon name="arrow" />
+        </a>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.viajadoras.app"
+          target="_blank"
+          rel="noopener"
+        >
+          Google Play <Icon name="arrow" />
+        </a>
+      </div>
+    )}
     {link ? (
       <a class="link" href={link} target="_blank" rel="noopener">
         Conhecer o {name} <Icon name="arrow" />
@@ -74,3 +88,30 @@ const { name, description, link, badge, icon } = product.data;
     });
   }
 </script>
+<style>
+  .store-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .store-links a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1;
+    padding: 11px 14px;
+    border: 1px solid #0611255c;
+    border-radius: 8px;
+  }
+  .store-links a:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .store-links :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+</style>
