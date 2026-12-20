@@ -18,19 +18,19 @@ import ceia from '../assets/momentos/conecta-ceia.webp';
 import aws from '../assets/momentos/aws-codex.webp';
 import primeiro from '../assets/momentos/codex-primeiro.webp';
 import portera from '../assets/momentos/portera-day.webp';
-import retrato from '../assets/momentos/astra-commons.webp';
+import apresentacao from '../assets/momentos/devfest-apresentacao.webp';
 
 const photos = [
   {
-    src: devfest, title: 'DevFest Cerrado 2026',
-    alt: 'Guilherme Tavares no palco com o aplicativo do DevFest no telão diante da plateia',
+    src: apresentacao, title: 'DevFest Cerrado 2026',
+    alt: 'Guilherme Tavares ao microfone ao lado do mapa do evento no aplicativo do DevFest',
     caption: 'Apresentei o app que desenvolvi para o evento. Com ele, o público podia encontrar as salas e reservar mentorias pelo celular.',
     credit: 'WO Fotografia',
   },
   {
     src: astra, title: 'Astra Commons',
     alt: 'Guilherme apresenta a oficina ao lado da pergunta “Qual trabalho vamos destravar juntos?”',
-    caption: 'No Astra Commons em Goiânia, comecei com uma pergunta para a turma. Qual tarefa do seu trabalho você gostaria de destravar com IA?',
+    caption: '“Qual trabalho vamos destravar juntos?” Foi a pergunta que fiz à turma no Astra Commons, em Goiânia.',
   },
   {
     src: expo, title: 'Expo Favela Goiás',
@@ -74,9 +74,10 @@ const photos = [
     caption: 'Mostrei como preparar um projeto para que agentes de IA possam trabalhar no código.',
   },
   {
-    src: retrato, title: 'Astra Commons · Goiânia',
-    alt: 'Guilherme Tavares diante do painel do Astra Commons',
-    caption: 'Nos bastidores do Astra Commons, em setembro de 2026.',
+    src: devfest, title: 'Abertura do DevFest',
+    alt: 'Guilherme apresenta o aplicativo no palco do DevFest diante da plateia',
+    caption: 'Na abertura do DevFest Cerrado, mostrei como acompanhar a programação pelo celular.',
+    credit: 'WO Fotografia',
   },
   {
     src: ceia, title: 'Conecta CEIA',
@@ -135,7 +136,7 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
                 class:list={{
                   lead: !index && i === 0,
                   portrait: src.height > src.width,
-                  wide: src === retrato || src === publico,
+                  wide: src === devfest || src === publico,
                   stage: src === astra,
                   audience: src === devday,
                 }}
@@ -150,7 +151,7 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
                   src={src}
                   alt={alt}
                   widths={[240, 420, 680, 960, 1360].filter(w => w < src.width)}
-                  sizes={i === 0 || src === retrato || src === publico
+                  sizes={i === 0 || src === devfest || src === publico
                     ? '(max-width: 760px) 87vw, (max-width: 1560px) 44vw, 680px'
                     : '(max-width: 760px) 43vw, (max-width: 1560px) 29vw, 450px'}
                   format="webp"
@@ -195,6 +196,7 @@ const groups = [photos.slice(0, 5), photos.slice(5)];
   }
   .lead, .portrait { grid-row: span 2; aspect-ratio: auto; }
   .wide { grid-column: span 2; aspect-ratio: auto; }
+  .lead img { object-position: 72% center; }
   .stage img { object-position: 15% center; }
   .audience img { object-position: 75% center; }
   .wide img { object-position: center 30%; }

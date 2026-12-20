@@ -5,6 +5,7 @@
   font-display: swap;
 }
 :root {
+  --header-height: clamp(80px, 6.7vw, 106px);
   --ink: #061125;
   --paper: #faf4eb;
   --orange: #f04405;
@@ -17,6 +18,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1px);
 }
 body,
 h1,
@@ -79,9 +81,18 @@ button {
   top: 1rem;
 }
 header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  transition: transform .2s ease-out;
   z-index: 3;
   border-bottom: 1px solid #06112520;
+}
+header.retracted:not(:has(:focus-visible, nav.active)) {
+  transform: translateY(-100%);
+}
+header:has(:focus-visible) {
+  transition: none;
 }
 .head,
 nav,
@@ -94,7 +105,7 @@ nav,
   align-items: center;
 }
 .head {
-  height: clamp(80px, 6.7vw, 106px);
+  height: var(--header-height);
   justify-content: space-between;
 }
 .logo {
@@ -531,8 +542,8 @@ form .button {
   }
 }
 @media (max-width: 960px) {
-  .head {
-    height: 76px;
+  :root {
+    --header-height: 76px;
   }
   .logo {
     width: 137px;
@@ -551,6 +562,8 @@ form .button {
     position: absolute;
     top: 100%;
     inset-inline: 0;
+    max-height: calc(100dvh - var(--header-height) - 1px);
+    overflow-y: auto;
     background: var(--paper);
     box-shadow: 0 14px 15px #06112514;
     padding: 1rem 5% 2rem;
@@ -623,8 +636,8 @@ form .button {
   .wrap {
     width: 88%;
   }
-  .head {
-    height: 68px;
+  :root {
+    --header-height: 68px;
   }
   .logo {
     width: 117px;

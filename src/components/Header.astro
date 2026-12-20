@@ -39,8 +39,27 @@ const { contactUrl = whatsapp + '?text=' + encodeURIComponent(greeting) } = Astr
 </header>
 
 <script>
+  const header = document.querySelector('header')!;
   const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
   const menu = document.querySelector('nav')!;
+  // Accumulate small scrolls and ignore direction changes caused by touch jitter.
+  let pivot = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY);
+    if (y <= header.offsetHeight || menu.classList.contains('active')) {
+      header.classList.remove('retracted');
+    } else if (header.classList.contains('retracted')) {
+      pivot = Math.max(pivot, y);
+      if (pivot - y < 12) return;
+      header.classList.remove('retracted');
+    } else {
+      pivot = Math.min(pivot, y);
+      if (y - pivot < 24) return;
+      header.classList.add('retracted');
+    }
+    pivot = y;
+  }, { passive: true });
+
   const open = (on: boolean) => {
     toggle.setAttribute('aria-expanded', String(on));
     menu.classList.toggle('active', on);
