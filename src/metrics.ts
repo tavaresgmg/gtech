@@ -1,5 +1,5 @@
 const posthogKey = 'phc_zKAGrFsWNsegBfZhVv5YR5CbQsRrze9jS7AMUDdgAP3o';
-const googleId = import.meta.env.PUBLIC_GA_ID;
+const googleId = import.meta.env.PUBLIC_GA_ID || 'G-SW9WYN24MH';
 const preference = 'gtech:metricas:v1';
 const banner = document.querySelector<HTMLElement>('#metrics')!;
 const controls = document.querySelectorAll<HTMLButtonElement>('[data-preferences]');
